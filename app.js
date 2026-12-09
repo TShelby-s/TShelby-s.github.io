@@ -10,7 +10,7 @@ const L=(uk,en)=>lang==='en'?en:uk;
 
 /* ---------- i18n ---------- */
 const store=new Map();
-function emify(s){if(s.includes('<em'))return s;const w=s.split(' ');return w.length<3?s:w.slice(0,-2).join(' ')+' <em>'+w.slice(-2).join(' ')+'</em>'}
+function emify(s){return s}
 function buildH1(t){const w=t.split(' ');return w.map((x,i)=>`<span class="wl"><span style="--w:${i}">${i===w.length-1?'<em>'+x+'</em>':x}</span></span>`).join(' ')}
 function setLang(l){
   lang=l;root.lang=l;
@@ -30,7 +30,7 @@ function setLang(l){
   $('#up').setAttribute('aria-label',L('Нагору','Back to top'));$('#copyMail').setAttribute('aria-label',L('Скопіювати пошту','Copy email'));
   $$('.hero__foot .scroll').forEach(a=>a.setAttribute('aria-label',L('Вниз','Down')));
   $$('[data-en-aria]').forEach(el=>{if(!el.dataset.uaAria)el.dataset.uaAria=el.getAttribute('aria-label');el.setAttribute('aria-label',l==='en'?el.dataset.enAria:el.dataset.uaAria)});
-  if(window.__themeLab)window.__themeLab();buildMarquee();renderEst();if(window.__qbUpd)window.__qbUpd();renderText(true);if(!$('#ov').hidden)renderCase(openKey);
+  if(window.__themeLab)window.__themeLab();buildMarquee();renderEst();if(window.__qbUpd)window.__qbUpd();if(window.__tgUpd)window.__tgUpd();if(!$('#ov').hidden)renderCase(openKey);
   $('#pbDone').textContent='';
   try{localStorage.setItem('lang',l)}catch(e){}
 }
@@ -121,31 +121,34 @@ burger.addEventListener('click',()=>{const o=burger.getAttribute('aria-expanded'
 /* ---------- case overlay ---------- */
 const CASES={
  clinic:{img:'img/clinic-hero.webp',kind:'wide',
-  tag:['Концепт · не діючий проєкт','Concept · not a live project'],title:['Ліра — концепт сайту приватної клініки','Lira: a concept of a private clinic website'],
-  lead:['Власний концепт: сайт вигаданої приватної клініки «Ліра» з цінами, етапами лікування, онлайн-записом і калькулятором вартості на одній сторінці. Назва й контакти вигадані.','My own concept: a website for a fictional private clinic, Lira, with prices, treatment steps, online booking and a cost calculator on one page. The name and contacts are fictional.'],
-  task:['Показати відвідувачу вартість до візиту і спростити запис. Сайт має виглядати як приватна клініка: спокійно, дорого, зрозуміло.','Show the visitor the cost before the visit and make booking simple. The site should feel like a private clinic: calm, refined, clear.'],
-  done:[['Калькулятор вартості з живою сумою за прайсом','Cost calculator with a live total from the price list'],['Онлайн-запис: ім’я, телефон, що турбує, зручний день','Online booking: name, phone, concern, preferred day'],['Блок кроків лікування','A block of treatment steps'],['Прайс: 123 послуги в 7 групах','Price list: 123 services in 7 groups'],['Адаптив: компʼютер, планшет, телефон','Responsive: desktop, tablet, phone']],
-  gives:[['Ціна зрозуміла ще до візиту','The price is clear before the visit'],['Запис за кілька дотиків з телефона','Booking in a few taps from a phone'],['Сайт чесно каже: точну суму лікар називає після огляду','The site says plainly: the exact sum is named after the exam']],
+  tag:['Концепт','Concept'],title:['Ліра — концепт сайту приватної клініки','Lira: a concept of a private clinic website'],
+  lead:['Сайт, на якому пацієнт бачить ціну, склад і тривалість кожної процедури ще до дзвінка. Назва клініки й контакти вигадані.','A website where the patient sees the price, the content and the duration of every procedure before calling. The clinic name and contacts are fictional.'],
+  prob:['У багатьох клінік ціни подані як «від» без пояснень або лише «за дзвінком». Пацієнт не розуміє, скільки коштує лікування, і відкладає візит або телефонує тільки щоб дізнатися суму.','Many clinics show prices as “from” with no explanation, or only “by phone”. The patient cannot tell what treatment costs and either postpones the visit or calls only to ask the price.'],
+  feats:[['Калькулятор: пацієнт відмічає процедури, сума рахується одразу, під кожною видно, що входить і скільки триває.','Calculator: the patient ticks procedures and the total updates at once, with what is included and how long it takes under each.'],['Картки процедур із ціною за повну процедуру: від консультації за 600 грн до брекет-системи.','Procedure cards with the price of the full procedure: from a 600 UAH consultation to a brace system.'],['Онлайн-запис за кілька дотиків: ім’я, телефон, що турбує, зручний день.','Online booking in a few taps: name, phone, the concern, a convenient day.']],
+  chg:['Пацієнт приходить, знаючи орієнтовну суму, і менше сумнівається перед візитом.','The patient arrives knowing the approximate sum and hesitates less before the visit.'],
+  chg2:[['Адміністратор рідше відповідає на дзвінки «скільки коштує».','The administrator answers fewer “how much does it cost” calls.'],['Запис можливий у будь-який час, не лише в години роботи адміністратора.','Booking is possible at any time, not only during the administrator’s hours.']],
   views:['img/clinic-services.webp','img/clinic-calc.webp','img/clinic-book.webp','img/clinic-m1.webp','img/clinic-m2.webp']},
  nailA:{img:'img/concept-a-full.jpg',kind:'phone',
-  tag:['Концепт · не діючий проєкт','Concept · not a live project'],title:['Сторінка запису для майстра манікюру','Booking page for a nail master'],
-  lead:['Сторінка онлайн-запису для майстра манікюру: послуги, ціни й вільні віконця на одному екрані. Клієнтка записується сама, без переписки в директі. Це темна версія концепту.','An online booking page for a nail master: services, prices and free slots on one screen. The client books herself, with no back-and-forth in DMs. This is the dark version of the concept.'],
-  task:['Дати майстру одну сторінку, на яку можна відправити клієнта: послуги, ціни й запис.','Give a master one page to send a client to: services, prices and booking.'],
-  done:[['Палітра покриттів, яку можна обрати','A palette of colours to choose from'],['Прайс з короткими поясненнями','Price list with short notes'],['Кнопка запису в Telegram','A booking button to Telegram'],['Версія для телефона','Phone version']],
-  gives:[['Клієнт одразу бачить ціни й варіанти','The client sees prices and options at once'],['Майстру не треба щоразу пояснювати те саме','The master does not repeat the same answers']],views:[]},
+  tag:['Концепт','Concept'],title:['Сторінка запису для майстра манікюру, темна версія','Booking page for a nail master, dark version'],
+  lead:['Сторінка онлайн-запису: послуги, ціни й вільні віконця на одному екрані. Темна версія концепту.','An online booking page: services, prices and free slots on one screen. The dark version of the concept.'],
+  prob:['Клієнтка пише в директ «скільки коштує?» і «коли вільно?». Майстер відповідає вручну між клієнтками, і частина записів губиться в переписці.','The client writes in DMs “how much?” and “when are you free?”. The master answers by hand between clients, and some bookings get lost in the chat.'],
+  feats:[['Прайс зі складом і тривалістю кожної послуги: від 400 до 1000 грн.','A price list with the content and duration of every service: from 400 to 1000 UAH.'],['Вільні віконця тижня кнопками, одразу під прайсом.','The week’s free slots as buttons, right under the price list.'],['Палітра покриттів із назвами: клієнтка обирає колір до візиту.','A palette of coatings with names: the client chooses a colour before the visit.']],
+  chg:['Клієнтка бачить ціну до запису, тож на місці немає неочікуваних питань.','The client sees the price before booking, so there are no surprises on the spot.'],
+  chg2:[['Менше переписки в директі: відповіді на типові питання вже на сторінці.','Less back-and-forth in DMs: the answers to common questions are already on the page.'],['Запис можливий цілодобово, а не лише коли майстер відповідає.','Booking is possible round the clock, not only when the master replies.']],views:[]},
  nailC:{img:'img/concept-c-full.jpg',kind:'phone',
-  tag:['Концепт · не діючий проєкт','Concept · not a live project'],title:['Те саме завдання, світла версія','The same task, a light version'],
-  lead:['Та сама сторінка запису для майстра манікюру, але в світлому стилі: клієнтка обирає день і час у кілька дотиків. Так одне завдання виглядає в іншому напрямку. Концепт, не діючий проєкт.','The same booking page for a nail master in a light style: the client picks a day and a time in a couple of taps. This is how one task looks in a different direction. A concept, not a live project.'],
-  task:['Спростити вибір: день, час і колір у кількох дотиках.','Make choosing simple: day, time and colour in a few taps.'],
-  done:[['Вибір дня й часу','Day and time picker'],['Сітка кольорів покриття','A grid of colour swatches'],['Прайс і кнопка запису','Prices and a booking button'],['Версія для телефона','Phone version']],
-  gives:[['Запис без довгого листування','Booking without a long chat'],['Зрозуміла дата в кнопці підтвердження','The date is clear in the confirm button']],views:[]}
+  tag:['Концепт','Concept'],title:['Сторінка запису для майстра манікюру, світла версія','Booking page for a nail master, light version'],
+  lead:['Та сама сторінка запису в світлому стилі: клієнтка обирає день і час у календарі тижня. Це другий напрямок для тієї самої задачі.','The same booking page in a light style: the client picks a day and a time in a week calendar. A second direction for the same task.'],
+  prob:['Коли треба вгадувати вільний день, клієнтка питає, а майстер перелічує дати. Один і той самий діалог повторюється з кожною новою клієнткою.','When the client has to guess a free day, she asks and the master lists dates. The same dialogue repeats with every new client.'],
+  feats:[['Календар на тиждень: зайняті дні неактивні, вільний обирається одним дотиком.','A week calendar: busy days are inactive, a free one is picked with one tap.'],['Вільний час під обраним днем кнопками.','Free times under the chosen day as buttons.'],['Кнопка підтвердження повторює дату («Записатися на ср, 16 грудня»), щоб помилитися було важко.','The confirm button repeats the date (“Book for Wed, 16 December”), so a mistake is hard to make.']],
+  chg:['Клієнтка бачить лише те, що вільно, і не питає «а на п’ятницю є?».','The client sees only what is free and does not ask “is Friday available?”.'],
+  chg2:[['Менше помилок із датами: дата видна на самій кнопці.','Fewer date mistakes: the date is visible on the button itself.'],['Майстер обирає стиль, ближчий до своєї аудиторії: темний або світлий.','The master picks the style closer to her audience: dark or light.']],views:[]}
 };
 const ov=$('#ov'),ovIn=$('#ovIn'),ovBody=$('#ovBody'),ovX=$('#ovX');let openKey=null,opener=null,anim=null;
 function renderCase(k){
   const c=CASES[k];if(!c)return;const i=lang==='en'?1:0;
   const hero=c.kind==='phone'?`<div class="cs__hero cs__hero--ph"><div class="cs__phone"><img src="${c.img}" alt="" loading="lazy"></div></div>`:`<div class="cs__hero"><img src="${c.img}" alt="${c.title[i]}"></div>`;
   ovBody.innerHTML=`<p class="cs__tag">${c.tag[i]}</p><h2 class="cs__h" id="ovT">${c.title[i]}</h2><p class="cs__lead">${c.lead[i]}</p>${hero}
-  <div class="cs__cols"><div><h4>${L('Завдання','The task')}</h4><p>${c.task[i]}</p></div><div><h4>${L('Що зроблено','What was built')}</h4><ul>${c.done.map(d=>`<li>${d[i]}</li>`).join('')}</ul></div><div><h4>${L('Що це дає','What it gives')}</h4><ul>${c.gives.map(d=>`<li>${d[i]}</li>`).join('')}</ul></div></div>
+  <div class="cs__cols"><div><h4>${L('Проблема','The problem')}</h4><p>${c.prob[i]}</p></div><div><h4>${L('Що робить сторінка','What the page does')}</h4><ul>${c.feats.map(d=>`<li>${d[i]}</li>`).join('')}</ul></div><div><h4>${L('Що змінюється для бізнесу','What changes for the business')}</h4><p>${c.chg[i]}</p><ul>${c.chg2.map(d=>`<li>${d[i]}</li>`).join('')}</ul></div></div>
   ${c.views.length?`<div class="cs__views">${c.views.map(v=>`<figure><img src="${v}" alt="" loading="lazy"></figure>`).join('')}</div>`:''}
   <div class="cs__cta"><p>${L('Хочете подібне для свого бізнесу?','Want something like this for your business?')}</p><button class="btn btn--ink btn--m" type="button" id="ovGo">${L('Оцінити проєкт','Estimate a project')}</button></div>`;
   $('#ovGo').addEventListener('click',()=>{closeCase(true)});
@@ -199,14 +202,16 @@ $('#pbGo').addEventListener('click',()=>{const d=$('#pbook input[name=pd]:checke
 /* phone auto scroll */
 let phoneT=0;function phoneAuto(){if(reduce)return;const sc=$('#phoneScr');let stop=false,acc=sc.scrollTop,last=0;const halt=()=>{stop=true};['wheel','touchstart','pointerdown','keydown'].forEach(e=>sc.addEventListener(e,halt,{once:true,passive:true}));
   (function f(n){if(stop||$('#p-phone').hidden)return;const dt=Math.min(40,n-(last||n));last=n;acc+=dt*.05;if(acc>=sc.scrollHeight-sc.clientHeight)acc=0;sc.scrollTop=acc;requestAnimationFrame(f)})(performance.now())}
-/* text scramble */
-const PT=[['Зубна клініка, де ціни відомі до візиту','A dental clinic where prices are known before the visit'],['Манікюр у Києві: оберіть час за хвилину','Manicure in Kyiv: pick a time in a minute'],['Кав’ярня на розі: меню, години і як нас знайти','The corner café: menu, hours and how to find us'],['Автосервіс, де ціну називають до початку роботи','A car service that names the price before the work']];
-let ptI=0,ptRaf=0;
-function scramble(el,text){cancelAnimationFrame(ptRaf);if(reduce){el.textContent=text;return}const from=el.textContent,len=Math.max(from.length,text.length),t0=performance.now(),dur=900;const gl=lang==='en'?'abcdefghijklmnopqrstuvwxyz':'абвгдежзиклмнопрстуфхцчшщюя';
-  (function f(n){const p=Math.min(1,(n-t0)/dur);let o='';for(let i=0;i<len;i++){const rev=p*len*1.15-i;if(i>=text.length){if(rev<0)o+=from[i]||'';continue}if(rev>=1||text[i]===' ')o+=text[i];else if(rev>0)o+=`<span class="ch">${gl[(Math.random()*gl.length)|0]}</span>`;else o+=from[i]&&from[i]!==' '?from[i]:text[i]===' '?' ':gl[(Math.random()*gl.length)|0]}
-    el.innerHTML=o;if(p<1)ptRaf=requestAnimationFrame(f);else el.textContent=text})(t0)}
-function renderText(instant){const el=$('#ptOut');const t=PT[ptI][lang==='en'?1:0];if(instant){cancelAnimationFrame(ptRaf);el.textContent=t}else scramble(el,t)}
-$('#ptChips').addEventListener('click',e=>{const b=e.target.closest('.chipb');if(!b)return;ptI=+b.dataset.i;$$('.chipb').forEach(x=>x.classList.toggle('is-on',x===b));renderText()});
+/* screen width (responsive mini site) */
+{const sc=$('#screen');$$('input[name=ts]').forEach(i=>i.addEventListener('change',()=>{sc.dataset.w=i.value}))}
+/* telegram request preview */
+{const SV=[['Манікюр з покриттям','Gel manicure'],['Педикюр з покриттям','Gel pedicure'],['Нарощування нігтів','Nail extensions']],TM=[['чт 11:00','Thu 11:00'],['пт 13:00','Fri 13:00'],['сб 10:00','Sat 10:00']];
+ const out=$('#chatMsg'),nm=$('#gn'),box=$('#ptg');
+ function upd(){const i=lang==='en'?1:0,s=SV[+$('input[name=gs]:checked',box).value][i],t=TM[+$('input[name=gt]:checked',box).value][i],n=(nm.value.trim()||L('Клієнтка','Client'));
+  out.textContent=i?`New request: ${s}, ${t}. Client: ${n}.`:`Нова заявка: ${s}, ${t}. Клієнтка: ${n}.`}
+ box.addEventListener('input',upd);box.addEventListener('change',upd);upd();window.__tgUpd=upd}
+/* links that open a playground card */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-play]');if(!a)return;const t=$('#t-'+a.dataset.play);if(t)setTimeout(()=>t.click(),50)});
 
 /* ---------- services + faq accordions ---------- */
 function accordion(sel,item){$$(sel+' button[aria-expanded]').forEach(b=>b.addEventListener('click',()=>{const li=b.closest(item),open=!li.classList.contains('is-open');$$(sel+' '+item).forEach(o=>{o.classList.remove('is-open');$('button',o).setAttribute('aria-expanded','false')});if(open){li.classList.add('is-open');b.setAttribute('aria-expanded','true')}}))}
@@ -220,13 +225,13 @@ if(fine){
 }
 
 /* ---------- estimator ---------- */
-const BASE={booking:40,landing:150,business:300,redesign:200},ADD=50;
+const BASE={booking:17,landing:150,business:300,redesign:200},ADD=50;
 const TYPES=[['booking','Сторінка запису для майстра','Booking page for a master','Одна сторінка: послуги, ціни, запис','One page: services, prices, booking'],['landing','Лендінг','Landing page','Одна пропозиція, одна дія','One offer, one action'],['business','Сайт для бізнесу','Business website','Кілька сторінок, форма, контакти','Several pages, a form, contacts'],['redesign','Редизайн сайту','Website redesign','Новий вигляд застарілого сайту','A new look for an outdated site']];
 const FEATS=[['booking','Онлайн-запис','Online booking','Клієнт обирає день і час','The client picks a day and time'],['calc','Калькулятор вартості','Cost calculator','Сума за вашим прайсом','A total from your price list'],['tg','Заявки в Telegram','Requests to Telegram','Заявки приходять вам у месенджер','Requests arrive in your messenger'],['i18n','UA/EN','UA/EN','Дві мови на сайті','Two languages on the site']];
 const E={step:0,type:null,vol:5,feats:new Set(),rush:false};
 const body_=$('#estBody'),next=$('#estNext'),back=$('#estBack'),sumEl=$('#estSum');let rafN=0;
 function round5(n){return Math.round(n/5)*5}
-function calc(){let t=BASE[E.type]||0;if(E.type==='business')t+=Math.max(0,E.vol-3)*30;if(E.type==='redesign')t+=Math.max(0,E.vol-3)*25;if(E.type==='landing')t+=Math.max(0,E.vol-6)*15;t+=E.feats.size*ADD;if(E.rush)t*=1.3;return[round5(t),round5(t*1.25+5)]}
+function calc(){let t=BASE[E.type]||0;if(E.type==='business')t+=Math.max(0,E.vol-3)*30;if(E.type==='redesign')t+=Math.max(0,E.vol-3)*25;if(E.type==='landing')t+=Math.max(0,E.vol-6)*15;t+=E.feats.size*(E.type==="booking"?10:ADD);if(E.rush)t*=1.3;return[round5(t),round5(t*1.25+5)]}
 const TG='https://t.me/Andrew_Tsh';const tgLink=t=>TG+'?text='+encodeURIComponent(t);
 function estMsg(){const[lo,hi]=calc();const tp=TYPES.find(t=>t[0]===E.type);const en=lang==='en',i=en?2:1;const fs=FEATS.filter(f=>E.feats.has(f[0])).map(f=>f[en?2:1]).join(', ');
   const vol=E.type==='booking'?'':(en?', size: '+E.vol+(E.type==='landing'?' blocks':' pages'):', обсяг: '+E.vol+(E.type==='landing'?' блоків':' сторінок'));
@@ -270,10 +275,10 @@ $('#copyMail').addEventListener('click',async()=>{const m='andrewvorkhob@gmail.c
 if(fine){
   root.classList.add('has-cur');
   const c=$('#cur'),dot=$('.cur__dot'),ring=$('.cur__ring'),lab=$('em',ring);let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;
-  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;c.classList.add('is-live');
     const d=e.target.closest('[data-cursor]');
-    if(d){lab.textContent=lang==='en'?d.dataset.cursorEn:d.dataset.cursor;c.classList.add('is-label')}else c.classList.remove('is-label');
-    c.classList.toggle('is-hot',!d&&!!e.target.closest('a,button,label,input,textarea'))},{passive:true});
+    if(d){lab.textContent=lang==='en'?d.dataset.cursorEn:d.dataset.cursor;c.classList.add('is-label')}else c.classList.remove('is-label');c.classList.toggle('is-lens',!!e.target.closest('[data-cursor-kind=lens]'));
+    c.classList.toggle('is-hot',!d&&!!e.target.closest('a,button,label,input,textarea,[role=tab]'))},{passive:true});
   (function f(){rx+=(x-rx)*.2;ry+=(y-ry)*.2;dot.style.transform=`translate(${x}px,${y}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
   if(!reduce)$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
 }
