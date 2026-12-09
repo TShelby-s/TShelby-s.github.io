@@ -12,6 +12,8 @@ const L=(uk,en)=>lang==='en'?en:uk;
 const store=new Map();
 function emify(s){return s}
 function buildH1(t){const w=t.split(' ');return w.map((x,i)=>`<span class="wl"><span style="--w:${i}">${i===w.length-1?'<em>'+x+'</em>':x}</span></span>`).join(' ')}
+const EN_IMG=new Set(['clinic-hero','clinic-services','clinic-prices','clinic-calc','clinic-book','clinic-m1','clinic-m2','clinic-m-full','concept-a','concept-c','concept-a-full','concept-c-full','salon-hero','salon-services','salon-book','salon-gallery','salon-m1','salon-m2']);
+function I(s){return lang==='en'?s.replace(/img\/([\w-]+)\.(\w+)$/,(m,n,e)=>EN_IMG.has(n)?`img/${n}-en.${e}`:m):s}
 function setLang(l){
   lang=l;root.lang=l;
   $$('[data-en]').forEach(el=>{
@@ -23,7 +25,7 @@ function setLang(l){
   });
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
   document.title=L('Андрій: сайти для малого бізнесу, Київ','Andrii: websites for small business, Kyiv');
-  const AM={'Андрій, на початок':'Andrii, back to top','Головне':'Main','Мова / Language':'Language','Готовий сайт стоматологічної клініки, демо-проєкт':'Finished website of a dental clinic, demo project','Сайт стоматології на Нивках, головний екран':'Nyvky dental clinic site, home screen','Концепт сторінки запису для майстра манікюру, бордова':'Concept of a booking page for a nail master, burgundy','Концепт сторінки запису для майстра манікюру, світла':'Concept of a booking page for a nail master, light','Приклади':'Examples','Новий вигляд прайсу':'New look of the price list','Порцеляна':'Porcelain','Чорнило':'Ink','М’ята':'Mint','Олива':'Olive','Мобільна версія сайту, прокручується':'Mobile version of the site, scrollable','Мобільна версія сайту стоматології':'Mobile version of the dental clinic site','Тип бізнесу':'Business type','Готовий сайт приватної клініки, концепт':'Finished website of a private clinic, concept','Ліра: концепт сайту приватної клініки, головний екран':'Lira: concept of a private clinic website, home screen','Концепт сторінки запису для майстра манікюру, темна версія':'Concept of a booking page for a nail master, dark version','Футер':'Footer'};
+  const AM={'Лакмус: концепт сайту нігтьової студії, головний екран':'Lakmus: concept of a nail studio website, first screen','Андрій, на початок':'Andrii, back to top','Головне':'Main','Мова / Language':'Language','Готовий сайт стоматологічної клініки, демо-проєкт':'Finished website of a dental clinic, demo project','Сайт стоматології на Нивках, головний екран':'Nyvky dental clinic site, home screen','Концепт сторінки запису для майстра манікюру, бордова':'Concept of a booking page for a nail master, burgundy','Концепт сторінки запису для майстра манікюру, світла':'Concept of a booking page for a nail master, light','Приклади':'Examples','Новий вигляд прайсу':'New look of the price list','Порцеляна':'Porcelain','Чорнило':'Ink','М’ята':'Mint','Олива':'Olive','Мобільна версія сайту, прокручується':'Mobile version of the site, scrollable','Мобільна версія сайту стоматології':'Mobile version of the dental clinic site','Тип бізнесу':'Business type','Готовий сайт приватної клініки, концепт':'Finished website of a private clinic, concept','Ліра: концепт сайту приватної клініки, головний екран':'Lira: concept of a private clinic website, home screen','Концепт сторінки запису для майстра манікюру, темна версія':'Concept of a booking page for a nail master, dark version','Футер':'Footer'};
   $$('[alt],[aria-label],[title]').forEach(el=>['alt','aria-label','title'].forEach(a=>{const k='o'+a.replace('-','');const o=el.dataset[k]||(el.hasAttribute(a)?el.getAttribute(a):null);if(o==null)return;if(AM[o]||el.dataset[k]){el.dataset[k]=o;el.setAttribute(a,l==='en'&&AM[o]?AM[o]:o)}}));
   $('#baR').setAttribute('aria-label',L('Порівняння: було і стало','Compare: before and after'));
   $('#burger').setAttribute('aria-label',L('Меню','Menu'));$('#ovX').setAttribute('aria-label',L('Закрити','Close'));
@@ -32,6 +34,7 @@ function setLang(l){
   $$('[data-en-aria]').forEach(el=>{if(!el.dataset.uaAria)el.dataset.uaAria=el.getAttribute('aria-label');el.setAttribute('aria-label',l==='en'?el.dataset.enAria:el.dataset.uaAria)});
   if(window.__themeLab)window.__themeLab();buildMarquee();renderEst();if(window.__qbUpd)window.__qbUpd();if(window.__tgUpd)window.__tgUpd();if(!$('#ov').hidden)renderCase(openKey);
   $('#pbDone').textContent='';
+  $$('img[src^="img/"]').forEach(im=>{if(!im.dataset.s0)im.dataset.s0=im.getAttribute('src');im.setAttribute('src',I(im.dataset.s0))});
   try{localStorage.setItem('lang',l)}catch(e){}
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
@@ -120,6 +123,14 @@ burger.addEventListener('click',()=>{const o=burger.getAttribute('aria-expanded'
 
 /* ---------- case overlay ---------- */
 const CASES={
+ salon:{img:'img/salon-hero.webp',kind:'wide',live:['demo/salon/index.html','demo/salon/index.html?lang=en'],
+  tag:['Концепт · жива сторінка','Concept · live page'],title:['Лакмус: концепт сайту нігтьової студії','Lakmus: a concept of a nail studio website'],
+  lead:['Сайт для студії манікюру: послуги зі складом і ціною, вільні віконця й готова заявка в Telegram. Назва, майстри й адреса вигадані.','A website for a nail studio: services with what is included and the price, free slots and a ready Telegram request. The name, masters and address are fictional.'],
+  prob:['Студії живуть із записів, а записи губляться: клієнтка питає в месенджері «скільки коштує» і «коли вільно», адміністратор відповідає вручну, і частина людей не дочікується відповіді.','Studios live on bookings and bookings get lost: a client asks in a messenger “how much” and “when are you free”, the administrator answers by hand, and some people do not wait for the reply.'],
+  feats:[['Шість послуг у картках: що входить, скільки триває й коштує, від 450 до 1100 грн; дизайн за ніготь.','Six services as cards: what is included, how long it takes and what it costs, from 450 to 1100 UAH; design priced per nail.'],['Запис за чотири вибори: послуга, день, вільний час, ім’я. Заявка складається сама й відкривається в Telegram.','Booking in four choices: service, day, free time, name. The request composes itself and opens in Telegram.'],['Вибір відтінку на наборі нігтів і шість дизайнів із описом: клієнтка уявляє результат до візиту.','A shade picker on a nail set and six designs with descriptions: the client pictures the result before the visit.']],
+  chg:['Клієнтка бачить ціну й вільний час без переписки, а студія отримує заявку вже з послугою, днем і часом.','The client sees the price and free time without a chat, and the studio gets a request that already has the service, day and time.'],
+  chg2:[['Менше однотипних питань у месенджері: ціни, склад послуг і правила вже на сторінці.','Fewer repeated questions in the messenger: prices, what is included and the rules are already on the page.'],['Правила стерилізації й скасування видно до візиту, тож менше суперечок на місці.','Sterilisation and cancellation rules are visible before the visit, so fewer disputes on the spot.']],
+  views:['img/salon-services.webp','img/salon-book.webp','img/salon-gallery.webp','img/salon-m1.webp','img/salon-m2.webp']},
  clinic:{img:'img/clinic-hero.webp',kind:'wide',
   tag:['Концепт','Concept'],title:['Ліра — концепт сайту приватної клініки','Lira: a concept of a private clinic website'],
   lead:['Сайт, на якому пацієнт бачить ціну, склад і тривалість кожної процедури ще до дзвінка. Назва клініки й контакти вигадані.','A website where the patient sees the price, the content and the duration of every procedure before calling. The clinic name and contacts are fictional.'],
@@ -128,14 +139,14 @@ const CASES={
   chg:['Пацієнт приходить, знаючи орієнтовну суму, і менше сумнівається перед візитом.','The patient arrives knowing the approximate sum and hesitates less before the visit.'],
   chg2:[['Адміністратор рідше відповідає на дзвінки «скільки коштує».','The administrator answers fewer “how much does it cost” calls.'],['Запис можливий у будь-який час, не лише в години роботи адміністратора.','Booking is possible at any time, not only during the administrator’s hours.']],
   views:['img/clinic-services.webp','img/clinic-calc.webp','img/clinic-book.webp','img/clinic-m1.webp','img/clinic-m2.webp']},
- nailA:{img:'img/concept-a-full.jpg',kind:'phone',
+ nailA:{img:'img/concept-a-full.jpg',kind:'phone',live:['demo/nails/a.html','demo/nails/a.en.html'],
   tag:['Концепт','Concept'],title:['Сторінка запису для майстра манікюру, темна версія','Booking page for a nail master, dark version'],
   lead:['Сторінка онлайн-запису: послуги, ціни й вільні віконця на одному екрані. Темна версія концепту.','An online booking page: services, prices and free slots on one screen. The dark version of the concept.'],
   prob:['Клієнтка пише в директ «скільки коштує?» і «коли вільно?». Майстер відповідає вручну між клієнтками, і частина записів губиться в переписці.','The client writes in DMs “how much?” and “when are you free?”. The master answers by hand between clients, and some bookings get lost in the chat.'],
   feats:[['Прайс зі складом і тривалістю кожної послуги: від 400 до 1000 грн.','A price list with the content and duration of every service: from 400 to 1000 UAH.'],['Вільні віконця тижня кнопками, одразу під прайсом.','The week’s free slots as buttons, right under the price list.'],['Палітра покриттів із назвами: клієнтка обирає колір до візиту.','A palette of coatings with names: the client chooses a colour before the visit.']],
   chg:['Клієнтка бачить ціну до запису, тож на місці немає неочікуваних питань.','The client sees the price before booking, so there are no surprises on the spot.'],
   chg2:[['Менше переписки в директі: відповіді на типові питання вже на сторінці.','Less back-and-forth in DMs: the answers to common questions are already on the page.'],['Запис можливий цілодобово, а не лише коли майстер відповідає.','Booking is possible round the clock, not only when the master replies.']],views:[]},
- nailC:{img:'img/concept-c-full.jpg',kind:'phone',
+ nailC:{img:'img/concept-c-full.jpg',kind:'phone',live:['demo/nails/c.html','demo/nails/c.en.html'],
   tag:['Концепт','Concept'],title:['Сторінка запису для майстра манікюру, світла версія','Booking page for a nail master, light version'],
   lead:['Та сама сторінка запису в світлому стилі: клієнтка обирає день і час у календарі тижня. Це другий напрямок для тієї самої задачі.','The same booking page in a light style: the client picks a day and a time in a week calendar. A second direction for the same task.'],
   prob:['Коли треба вгадувати вільний день, клієнтка питає, а майстер перелічує дати. Один і той самий діалог повторюється з кожною новою клієнткою.','When the client has to guess a free day, she asks and the master lists dates. The same dialogue repeats with every new client.'],
@@ -144,14 +155,28 @@ const CASES={
   chg2:[['Менше помилок із датами: дата видна на самій кнопці.','Fewer date mistakes: the date is visible on the button itself.'],['Майстер обирає стиль, ближчий до своєї аудиторії: темний або світлий.','The master picks the style closer to her audience: dark or light.']],views:[]}
 };
 const ov=$('#ov'),ovIn=$('#ovIn'),ovBody=$('#ovBody'),ovX=$('#ovX');let openKey=null,opener=null,anim=null;
+function liveFrame(c,i){
+  const ph=c.kind==='phone',k0=(ph||innerWidth<700)?'ph':'lap';
+  return `<div class="cs__dev" data-kind="${k0}"><div class="cs__devh"><h4>${L('Жива сторінка','Live page')}</h4>${ph?'':`<div class="cs__dv" role="group" aria-label="${L('Пристрій','Device')}"><button type="button" data-dv="lap" aria-pressed="${k0==='lap'}">${L('Ноутбук','Laptop')}</button><button type="button" data-dv="ph" aria-pressed="${k0==='ph'}">${L('Телефон','Phone')}</button></div>`}</div><div class="cs__frame"><div class="cs__bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="cs__vp"><iframe src="${c.live[i]}" title="${c.title[i]}" loading="lazy"></iframe></div></div></div>`;
+}
+function fitDev(){
+  const d=$('.cs__dev');if(!d)return;const ph=d.dataset.kind==='ph',fr=$('.cs__frame',d),vp=$('.cs__vp',d),f=$('iframe',d);
+  const W=ph?390:1280,H=ph?780:800;fr.style.width=ph?'min(100%,330px)':'100%';
+  const cw=vp.clientWidth,s=cw/W;f.style.width=W+'px';f.style.height=H+'px';f.style.transform=`scale(${s})`;vp.style.height=Math.round(H*s)+'px';
+}
+addEventListener('resize',()=>{if(!$('#ov').hidden)fitDev()});
+ovBodyClick();
+function ovBodyClick(){document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cs__dv button');if(!b)return;const d=b.closest('.cs__dev');d.dataset.kind=b.dataset.dv;$$('.cs__dv button',d).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fitDev()})}
 function renderCase(k){
   const c=CASES[k];if(!c)return;const i=lang==='en'?1:0;
-  const hero=c.kind==='phone'?`<div class="cs__hero cs__hero--ph"><div class="cs__phone"><img src="${c.img}" alt="" loading="lazy"></div></div>`:`<div class="cs__hero"><img src="${c.img}" alt="${c.title[i]}"></div>`;
-  ovBody.innerHTML=`<p class="cs__tag">${c.tag[i]}</p><h2 class="cs__h" id="ovT">${c.title[i]}</h2><p class="cs__lead">${c.lead[i]}</p>${hero}
+  const hero=c.kind==='phone'?`<div class="cs__hero cs__hero--ph"><div class="cs__phone"><img src="${I(c.img)}" alt="" loading="lazy"></div></div>`:`<div class="cs__hero"><img src="${I(c.img)}" alt="${c.title[i]}"></div>`;
+  ovBody.innerHTML=`<p class="cs__tag">${c.tag[i]}</p><h2 class="cs__h" id="ovT">${c.title[i]}</h2><p class="cs__lead">${c.lead[i]}</p>${c.live?`<a class="btn btn--ink btn--m cs__live" href="${c.live[i]}" target="_blank" rel="noopener">${L('Відкрити живу сторінку','Open the live page')}<span aria-hidden="true"> ↗</span></a>`:''}${hero}
   <div class="cs__cols"><div><h4>${L('Проблема','The problem')}</h4><p>${c.prob[i]}</p></div><div><h4>${L('Що робить сторінка','What the page does')}</h4><ul>${c.feats.map(d=>`<li>${d[i]}</li>`).join('')}</ul></div><div><h4>${L('Що змінюється для бізнесу','What changes for the business')}</h4><p>${c.chg[i]}</p><ul>${c.chg2.map(d=>`<li>${d[i]}</li>`).join('')}</ul></div></div>
-  ${c.views.length?`<div class="cs__views">${c.views.map(v=>`<figure><img src="${v}" alt="" loading="lazy"></figure>`).join('')}</div>`:''}
+  ${c.live?liveFrame(c,i):''}
+  ${c.views.length?`<div class="cs__views">${c.views.map(v=>`<figure><img src="${I(v)}" alt="" loading="lazy"></figure>`).join('')}</div>`:''}
   <div class="cs__cta"><p>${L('Хочете подібне для свого бізнесу?','Want something like this for your business?')}</p><button class="btn btn--ink btn--m" type="button" id="ovGo">${L('Оцінити проєкт','Estimate a project')}</button></div>`;
   $('#ovGo').addEventListener('click',()=>{closeCase(true)});
+  requestAnimationFrame(fitDev);
 }
 function inset(r){return `inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round 16px)`}
 function openCase(k,btn){
@@ -219,7 +244,7 @@ accordion('#svc','.svc__i');accordion('#acc','.acc__i');
 if(fine){
   const peek=$('#svcPeek'),im=$('img',peek);let px=0,py=0,cx=0,cy=0,on=false,raf=0;
   function f(){cx+=(px-cx)*.16;cy+=(py-cy)*.16;peek.style.transform=`translate(${cx+24}px,${cy-90}px) scale(${on?1:.94})`;if(on||Math.abs(px-cx)>.5)raf=requestAnimationFrame(f)}
-  $$('.svc__i').forEach(li=>{li.addEventListener('pointerenter',e=>{if(li.classList.contains('is-open'))return;im.src=li.dataset.img;on=true;px=cx=e.clientX;py=cy=e.clientY;peek.classList.add('is-on');cancelAnimationFrame(raf);f()});
+  $$('.svc__i').forEach(li=>{li.addEventListener('pointerenter',e=>{if(li.classList.contains('is-open'))return;im.src=I(li.dataset.img);on=true;px=cx=e.clientX;py=cy=e.clientY;peek.classList.add('is-on');cancelAnimationFrame(raf);f()});
     li.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(li.classList.contains('is-open')){peek.classList.remove('is-on');on=false}});
     li.addEventListener('pointerleave',()=>{on=false;peek.classList.remove('is-on')});li.addEventListener('click',()=>{peek.classList.remove('is-on');on=false})});
 }
@@ -312,4 +337,11 @@ if(fine){
 /* init */
 buildMarquee();
 try{if(localStorage.getItem('lang')==='en')setLang('en')}catch(e){}
+/* ---------- tilt on work cards ---------- */
+if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  $$('.wc[data-case]').forEach(c=>{const im=$('.wc__img',c);if(!im)return;
+    c.addEventListener('pointermove',e=>{const r=im.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.transform=`perspective(1000px) rotateY(${(x*6).toFixed(2)}deg) rotateX(${(-y*5).toFixed(2)}deg) translateZ(0)`});
+    c.addEventListener('pointerleave',()=>{im.style.transform=''});
+  });
+}
 })();
