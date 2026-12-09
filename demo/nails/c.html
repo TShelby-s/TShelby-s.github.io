@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Концепт: світла сторінка запису для майстра манікюру</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--ink:#1A1F2C;--coral:#FF5A7A;--blush:#FFE3EA;--mute:#6B7285}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:16px/1.5 Manrope,sans-serif;max-width:480px;margin:auto}
+.top{display:flex;align-items:center;gap:14px;padding:22px 20px 8px}
+.ava{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#F7B6C4,#C98BA0)}
+.top b{font-weight:800;font-size:19px;display:block}.top span{color:var(--mute);font-size:14px}
+h1{font:800 30px/1.12 Manrope,sans-serif;letter-spacing:-.02em;padding:16px 20px 6px}
+.week{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:14px 20px}
+.d{text-align:center;padding:10px 0 8px;border-radius:14px;background:#F4F5F8;font-size:13px;color:var(--mute)}
+.d strong{display:block;font-size:18px;color:var(--ink)}
+.d.on{background:var(--coral);color:#fff}.d.on strong{color:#fff}
+.d.full{opacity:.45}
+.times{display:flex;flex-wrap:wrap;gap:8px;padding:4px 20px 22px}
+.times a{background:var(--blush);color:var(--ink);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 0 6px}
+.grid i{aspect-ratio:1;background:var(--g)}
+h2{font:800 20px Manrope,sans-serif;padding:22px 20px 10px}
+.price{padding:0 20px 90px}
+.price div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEF0F4}
+.price b{font-weight:800;white-space:nowrap;padding-left:12px}.price small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.cta{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:calc(min(480px,100%) - 40px)}
+.cta a{display:block;text-align:center;background:var(--ink);color:#fff;font-weight:800;padding:16px;border-radius:16px;text-decoration:none}
+</style></head><body>
+<div class="top"><div class="ava"></div><div><b>Майстер манікюру</b><span>Київ, Оболонь</span></div></div>
+<h1>Оберіть день і час, запис підтвердиться в Telegram</h1>
+<p style="padding:0 20px;color:var(--mute)">Світла версія тієї ж сторінки: календар на тиждень, вільний час, приклади кольорів і ціни.</p>
+<div class="week">
+ <div class="d full">пн<strong>14</strong></div><div class="d">вт<strong>15</strong></div><div class="d on">ср<strong>16</strong></div>
+ <div class="d">чт<strong>17</strong></div><div class="d full">пт<strong>18</strong></div><div class="d">сб<strong>19</strong></div>
+</div>
+<div class="times"><a href="#">10:00</a><a href="#">13:30</a><a href="#">17:00</a></div>
+<h2>Приклади кольорів</h2>
+<div class="grid">
+ <i style="--g:linear-gradient(160deg,#8B1A2B,#C24A5C)"></i><i style="--g:linear-gradient(160deg,#EBD3CC,#D9B3AA)"></i><i style="--g:linear-gradient(160deg,#B9BDC6,#E6E8EE)"></i>
+ <i style="--g:linear-gradient(160deg,#F2C6D0,#E89AAE)"></i><i style="--g:linear-gradient(160deg,#2B2B33,#5A5A66)"></i><i style="--g:linear-gradient(160deg,#D98C8C,#F0B8A8)"></i>
+</div>
+<h2>Ціни</h2>
+<div class="price">
+ <div><span>Манікюр з покриттям<small>Обробка кутикули, форма, гель-лак · 1&nbsp;год&nbsp;30&nbsp;хв</small></span><b>700 грн</b></div>
+ <div><span>Нарощування<small>Форми, гелеве нарощування, покриття · 2&nbsp;год&nbsp;30&nbsp;хв</small></span><b>1000 грн</b></div>
+ <div><span>Корекція нарощування<small>Підпил, заповнення біля кутикули, нове покриття · 2&nbsp;год</small></span><b>850 грн</b></div>
+ <div><span>Педикюр з покриттям<small>Обробка стоп і нігтів, гель-лак · 1&nbsp;год&nbsp;45&nbsp;хв</small></span><b>800 грн</b></div>
+ <div><span>Дизайн, 1 ніготь<small>Френч, втирка, малюнок</small></span><b>від 30 грн</b></div>
+</div>
+<div class="cta"><a href="#">Записатися на ср, 16 грудня</a></div>
+</body></html>

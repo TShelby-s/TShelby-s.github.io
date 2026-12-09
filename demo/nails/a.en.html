@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept: booking page for a manicure master</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#5C0A1A;--ink:#FFF1EC;--soft:#F2A7B0;--chrome:#D9DCE3;--deep:#3D0611}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Onest,sans-serif;max-width:480px;margin:auto}
+header{padding:40px 24px 28px}
+.where{color:var(--soft);font-size:15px}
+h1{font:700 44px/1.02 Unbounded,sans-serif;letter-spacing:-.02em;margin:14px 0 16px}
+.lead{max-width:30ch;opacity:.9}
+.swatches{display:flex;gap:14px;padding:8px 24px 30px;overflow:hidden}
+.sw{flex:0 0 auto;text-align:center;font-size:12px;opacity:.95}
+.sw i{display:block;width:66px;height:66px;border-radius:50%;margin-bottom:8px;
+ background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 7%,transparent 18%),var(--c);
+ box-shadow:inset -6px -8px 14px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.12)}
+section{padding:26px 24px;border-top:1px solid rgba(255,241,236,.14)}
+h2{font:600 20px/1.2 Unbounded,sans-serif;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+.row b{font-weight:600;white-space:nowrap}
+.row small{display:block;opacity:.65;font-size:13px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots a{border:1px solid var(--soft);color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:999px;font-size:15px}
+.cta{position:sticky;bottom:0;padding:14px 24px 20px;background:linear-gradient(transparent,var(--bg) 35%)}
+.cta a{display:block;text-align:center;background:var(--ink);color:var(--deep);font:600 17px Onest,sans-serif;padding:16px;border-radius:14px;text-decoration:none}
+.addr{opacity:.85}
+</style></head><body>
+<header>
+ <div class="where">Manicure · Kyiv, Obolon</div>
+ <h1>Manicure with online booking</h1>
+ <p class="lead">A booking page for a manicure master: services, prices and free slots on one screen. The client books herself, with no back-and-forth in DMs.</p>
+</header>
+<p style="padding:0 24px 4px;color:var(--soft);font-size:14px">Polish shades</p>
+<div class="swatches" aria-label="Polish shades">
+ <div class="sw"><i style="--c:#8B1A2B"></i>Cherry</div>
+ <div class="sw"><i style="--c:#E8C9C1"></i>Milk</div>
+ <div class="sw"><i style="--c:#B9BDC6"></i>Chrome</div>
+ <div class="sw"><i style="--c:#2B2B33"></i>Graphite</div>
+ <div class="sw"><i style="--c:#D98C8C"></i>Powder</div>
+</div>
+<section><h2>Prices</h2>
+ <div class="row"><span>Manicure with gel polish<small>Cuticle care, shaping, gel polish in a shade of your choice · 1&nbsp;h&nbsp;30&nbsp;min</small></span><b>700 UAH</b></div>
+ <div class="row"><span>Manicure without polish<small>Cuticle care, shaping, nail oil · 1&nbsp;h</small></span><b>400 UAH</b></div>
+ <div class="row"><span>Gel strengthening<small>An extra gel layer for thin nails, added to a manicure</small></span><b>+100 UAH</b></div>
+ <div class="row"><span>Extensions<small>Forms, gel extensions, polish · 2&nbsp;h&nbsp;30&nbsp;min</small></span><b>1000 UAH</b></div>
+ <div class="row"><span>Pedicure with polish<small>Foot and nail care, gel polish · 1&nbsp;h&nbsp;45&nbsp;min</small></span><b>800 UAH</b></div>
+ <div class="row"><span>Design<small>French, rub-in powder, drawing: depends on complexity</small></span><b>from 30 UAH / nail</b></div>
+</section>
+<section><h2>Free slots this week</h2>
+ <div class="slots"><a href="#">Thu 11:00</a><a href="#">Thu 16:30</a><a href="#">Fri 13:00</a><a href="#">Sat 10:00</a></div>
+</section>
+<section><h2>How to find us</h2><p class="addr">Obolon, a ground-floor studio. The master sends the exact address in Telegram after booking.</p></section>
+<div class="cta"><a href="#">Book in Telegram</a></div>
+</body></html>

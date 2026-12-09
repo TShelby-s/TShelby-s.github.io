@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Концепт: сторінка запису для майстра манікюру</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#5C0A1A;--ink:#FFF1EC;--soft:#F2A7B0;--chrome:#D9DCE3;--deep:#3D0611}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Onest,sans-serif;max-width:480px;margin:auto}
+header{padding:40px 24px 28px}
+.where{color:var(--soft);font-size:15px}
+h1{font:700 44px/1.02 Unbounded,sans-serif;letter-spacing:-.02em;margin:14px 0 16px}
+.lead{max-width:30ch;opacity:.9}
+.swatches{display:flex;gap:14px;padding:8px 24px 30px;overflow:hidden}
+.sw{flex:0 0 auto;text-align:center;font-size:12px;opacity:.95}
+.sw i{display:block;width:66px;height:66px;border-radius:50%;margin-bottom:8px;
+ background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 7%,transparent 18%),var(--c);
+ box-shadow:inset -6px -8px 14px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.12)}
+section{padding:26px 24px;border-top:1px solid rgba(255,241,236,.14)}
+h2{font:600 20px/1.2 Unbounded,sans-serif;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+.row b{font-weight:600;white-space:nowrap}
+.row small{display:block;opacity:.65;font-size:13px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots a{border:1px solid var(--soft);color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:999px;font-size:15px}
+.cta{position:sticky;bottom:0;padding:14px 24px 20px;background:linear-gradient(transparent,var(--bg) 35%)}
+.cta a{display:block;text-align:center;background:var(--ink);color:var(--deep);font:600 17px Onest,sans-serif;padding:16px;border-radius:14px;text-decoration:none}
+.addr{opacity:.85}
+</style></head><body>
+<header>
+ <div class="where">Манікюр · Київ, Оболонь</div>
+ <h1>Манікюр з онлайн-записом</h1>
+ <p class="lead">Сторінка запису для майстра манікюру: послуги, ціни й вільні віконця на одному екрані. Клієнтка записується сама, без переписки в директі.</p>
+</header>
+<p style="padding:0 24px 4px;color:var(--soft);font-size:14px">Кольори покриття</p>
+<div class="swatches" aria-label="Кольори покриття">
+ <div class="sw"><i style="--c:#8B1A2B"></i>Вишня</div>
+ <div class="sw"><i style="--c:#E8C9C1"></i>Молочний</div>
+ <div class="sw"><i style="--c:#B9BDC6"></i>Хром</div>
+ <div class="sw"><i style="--c:#2B2B33"></i>Графіт</div>
+ <div class="sw"><i style="--c:#D98C8C"></i>Пудра</div>
+</div>
+<section><h2>Ціни</h2>
+ <div class="row"><span>Манікюр з покриттям<small>Обробка кутикули, форма, гель-лак у кольорі на вибір · 1&nbsp;год&nbsp;30&nbsp;хв</small></span><b>700 грн</b></div>
+ <div class="row"><span>Манікюр без покриття<small>Обробка кутикули, форма, догляд маслом · 1&nbsp;год</small></span><b>400 грн</b></div>
+ <div class="row"><span>Укріплення гелем<small>Додатковий шар гелю для тонких нігтів, до манікюру</small></span><b>+100 грн</b></div>
+ <div class="row"><span>Нарощування<small>Форми, гелеве нарощування, покриття · 2&nbsp;год&nbsp;30&nbsp;хв</small></span><b>1000 грн</b></div>
+ <div class="row"><span>Педикюр з покриттям<small>Обробка стоп і нігтів, гель-лак · 1&nbsp;год&nbsp;45&nbsp;хв</small></span><b>800 грн</b></div>
+ <div class="row"><span>Дизайн<small>Френч, втирка, малюнок: залежить від складності</small></span><b>від 30 грн / ніготь</b></div>
+</section>
+<section><h2>Вільні віконця цього тижня</h2>
+ <div class="slots"><a href="#">Чт 11:00</a><a href="#">Чт 16:30</a><a href="#">Пт 13:00</a><a href="#">Сб 10:00</a></div>
+</section>
+<section><h2>Як знайти</h2><p class="addr">Оболонь, студія на першому поверсі. Точну адресу майстер надсилає в Telegram після запису.</p></section>
+<div class="cta"><a href="#">Записатися в Telegram</a></div>
+</body></html>
