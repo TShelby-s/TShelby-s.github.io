@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лакмус: концепт сайту нігтьової студії</title>
+<meta name="description" content="Концепт сайту нігтьової студії: ціни зі складом і тривалістю, вільні віконця, запис у Telegram.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312140f'/%3E%3Crect x='11' y='7' width='10' height='18' rx='5' fill='%23d9ff3d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hd" id="top">
+  <div class="wrap hd__in">
+    <a class="logo" href="#top" aria-label="Лакмус" data-en-aria="Lakmus"><i class="logo__m" aria-hidden="true"></i><span data-en="Lakmus">Лакмус</span></a>
+    <nav class="nav" aria-label="Розділи" data-en-aria="Sections">
+      <a href="#services" data-en="Services">Послуги</a><a href="#masters" data-en="Masters">Майстри</a><a href="#book" data-en="Booking">Запис</a><a href="#gallery" data-en="Designs">Дизайни</a><a href="#visit" data-en="Visit">Візит</a><a href="#faq" data-en="Questions">Питання</a>
+    </nav>
+    <div class="hd__r">
+      <div class="lang" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <a class="btn btn--ink hd__cta" href="#book" data-en="Book a slot">Обрати час</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero__g">
+    <div class="hero__t">
+      <p class="tag"><b data-en="Concept">Концепт</b> <span data-en="Nail studio · Kyiv, Podil">Нігтьова студія · Київ, Поділ</span></p>
+      <h1 data-en="A manicure you book in a minute">Манікюр, на який записуєшся за&nbsp;хвилину</h1>
+      <p class="lead" data-en="Services with what is included, duration and price. Free slots for the week. One tap and the request is in Telegram.">Послуги зі складом, тривалістю й ціною. Вільні віконця на тиждень уперед. Одне натискання, і заявка в Telegram.</p>
+      <div class="hero__a"><a class="btn btn--acid" href="#book" data-en="Choose a time">Обрати час</a><a class="btn btn--line" href="#services" data-en="See prices">Дивитися ціни</a></div>
+      <dl class="facts"><div><dt data-en="Mon–Sat">Пн–Сб</dt><dd>10:00–20:00</dd></div><div><dt data-en="Sun">Нд</dt><dd>11:00–18:00</dd></div><div><dt data-en="Manicure with gel polish">Манікюр з покриттям</dt><dd data-en="from 700 UAH">від 700 грн</dd></div></dl>
+    </div>
+    <div class="hero__v">
+      <div class="stage" id="stage">
+        <div class="stage__top"><span data-en="Your shade">Ваш відтінок</span><b id="shadeName">Кислота</b></div>
+        <div class="nails" id="heroNails" role="img" aria-label="Ілюстрація набору нігтів у вибраному відтінку" data-en-aria="Illustration of a nail set in the chosen shade"></div>
+        <div class="strips" id="strips" role="radiogroup" aria-label="Відтінки покриття" data-en-aria="Polish shades"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services" aria-labelledby="sv-h">
+  <div class="wrap">
+    <div class="head"><h2 id="sv-h" data-en="Services: what is included, how long, how much">Послуги: що входить, скільки триває, скільки коштує</h2><p data-en="Prices are for a finished procedure. Design is priced per nail and agreed before we start.">Ціни за готову процедуру. Дизайн рахуємо за ніготь і погоджуємо до початку.</p></div>
+    <ul class="cards" id="svcList">
+      <li class="card" data-svc="0"><div class="card__h"><h3 data-en="Manicure with gel polish">Манікюр з покриттям</h3><b class="price" data-en="700 UAH">700 грн</b></div><p class="card__d" data-en="Cuticle care, shaping, gel polish in a shade of your choice, nail oil.">Обробка кутикули, форма, гель-лак у відтінку на вибір, олійка.</p><p class="card__m"><span data-en="1 h 30 min">1&nbsp;год 30&nbsp;хв</span><button class="pick" type="button" data-en="Book this" data-i="0">Записатися</button></p></li>
+      <li class="card" data-svc="1"><div class="card__h"><h3 data-en="Manicure without polish">Манікюр без покриття</h3><b class="price" data-en="450 UAH">450 грн</b></div><p class="card__d" data-en="Cuticle care, shaping, buffing, nail oil. Good for short nails and men.">Обробка кутикули, форма, полірування, олійка. Підійде для коротких нігтів і чоловікам.</p><p class="card__m"><span data-en="1 h">1&nbsp;год</span><button class="pick" type="button" data-en="Book this" data-i="1">Записатися</button></p></li>
+      <li class="card" data-svc="2"><div class="card__h"><h3 data-en="Gel extensions">Нарощування гелем</h3><b class="price" data-en="1100 UAH">1100 грн</b></div><p class="card__d" data-en="Forms, modelling, gel polish in a shade of your choice. Length and shape agreed before we start.">Форми, моделювання, гель-лак у відтінку на вибір. Довжину і форму погоджуємо до початку.</p><p class="card__m"><span data-en="2 h 30 min">2&nbsp;год 30&nbsp;хв</span><button class="pick" type="button" data-en="Book this" data-i="2">Записатися</button></p></li>
+      <li class="card" data-svc="3"><div class="card__h"><h3 data-en="Extension correction">Корекція нарощування</h3><b class="price" data-en="800 UAH">800 грн</b></div><p class="card__d" data-en="Regrowth filed down, shape restored, new polish. Every 3 to 4 weeks.">Підпил відрослої частини, відновлення форми, нове покриття. Кожні 3–4 тижні.</p><p class="card__m"><span data-en="2 h">2&nbsp;год</span><button class="pick" type="button" data-en="Book this" data-i="3">Записатися</button></p></li>
+      <li class="card" data-svc="4"><div class="card__h"><h3 data-en="Pedicure with polish">Педикюр з покриттям</h3><b class="price" data-en="950 UAH">950 грн</b></div><p class="card__d" data-en="Foot and nail care, removal of rough skin, gel polish, moisturising cream.">Обробка стоп і нігтів, видалення огрубілої шкіри, гель-лак, зволожувальний крем.</p><p class="card__m"><span data-en="1 h 45 min">1&nbsp;год 45&nbsp;хв</span><button class="pick" type="button" data-en="Book this" data-i="4">Записатися</button></p></li>
+      <li class="card" data-svc="5"><div class="card__h"><h3 data-en="Nail design">Дизайн</h3><b class="price" data-en="from 30 UAH / nail">від 30 грн / ніготь</b></div><p class="card__d" data-en="French, rub-in powder, cat eye, hand-drawn pattern. The price depends on complexity; we name it before we start.">Френч, втирка, кошаче око, малюнок. Ціна залежить від складності, називаємо її до початку.</p><p class="card__m"><span data-en="+10–40 min">+10–40&nbsp;хв</span><button class="pick" type="button" data-en="Add to a booking" data-i="5">Додати до запису</button></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="masters" aria-labelledby="ms-h">
+  <div class="wrap">
+    <div class="head"><h2 id="ms-h" data-en="Three masters, three specialities">Троє майстрів, три спеціалізації</h2><p data-en="Pick a master or leave it to us: we offer the first free slot.">Обирайте майстра або довірте вибір нам: запропонуємо найближче вільне віконце.</p></div>
+    <ul class="mast">
+      <li><i class="mono" style="--c:#d9ff3d" data-en="O">О</i><h3 data-en="Olena">Олена</h3><p class="mast__s" data-en="Manicure and polish">Манікюр і покриття</p><p data-en="Clean cuticle work, even polish, short and medium nails. Takes the 1 h 30 min slots.">Акуратна кутикула, рівне покриття, короткі й середні нігті. Приймає на 1 год 30 хв.</p></li>
+      <li><i class="mono" style="--c:#ffb3a1" data-en="D">Д</i><h3 data-en="Daryna">Дарина</h3><p class="mast__s" data-en="Extensions and design">Нарощування і дизайн</p><p data-en="Forms, almond and square shapes, french, cat eye, hand-drawn patterns. Bring a reference.">Форми мигдаль і квадрат, френч, кошаче око, малюнок. Приносьте референс.</p></li>
+      <li><i class="mono" style="--c:#b9c4ff" data-en="I">І</i><h3 data-en="Iryna">Ірина</h3><p class="mast__s" data-en="Pedicure">Педикюр</p><p data-en="Apparatus pedicure, treatment of rough skin, gel polish on toes. A separate quiet chair.">Апаратний педикюр, обробка огрубілої шкіри, гель-лак на стопах. Окреме тихе крісло.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="book" aria-labelledby="bk-h">
+  <div class="wrap book">
+    <div class="book__l">
+      <h2 id="bk-h" data-en="Book without messaging back and forth">Запис без переписки</h2>
+      <p class="sub" data-en="Four choices and a ready request opens in Telegram. In this demo it goes to the developer's chat, in a real project to the studio's.">Чотири вибори, і готова заявка відкривається в Telegram. У демо вона йде в чат розробника, у реальному проєкті йшла б у чат студії.</p>
+      <ol class="bsteps"><li class="is-on" data-s="1"><b>1</b><span data-en="Service">Послуга</span></li><li data-s="2"><b>2</b><span data-en="Day">День</span></li><li data-s="3"><b>3</b><span data-en="Time">Час</span></li><li data-s="4"><b>4</b><span data-en="Telegram">Telegram</span></li></ol>
+    </div>
+    <div class="book__r" id="bk">
+      <fieldset class="bf"><legend data-en="1. Service">1. Послуга</legend><div class="chips" id="bkSvc"></div></fieldset>
+      <fieldset class="bf"><legend data-en="2. Day">2. День</legend><div class="days" id="bkDays"></div></fieldset>
+      <fieldset class="bf"><legend data-en="3. Free time">3. Вільний час</legend><div class="times" id="bkTimes"></div></fieldset>
+      <label class="bf bf--n"><span data-en="Your name">Ваше ім'я</span><input id="bkName" type="text" autocomplete="given-name" placeholder="Марина" data-en-ph="Maryna" maxlength="40"></label>
+      <div class="req" aria-live="polite"><p class="req__l" data-en="Your request">Ваша заявка</p><p class="req__t" id="bkMsg"></p></div>
+      <a class="btn btn--acid btn--full" id="bkGo" href="https://t.me/Andrew_Tsh" target="_blank" rel="noopener" data-en="Send to Telegram">Надіслати в Telegram</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--ink" id="gallery" aria-labelledby="gl-h">
+  <div class="wrap">
+    <div class="head"><h2 id="gl-h" data-en="Six designs from the menu">Шість дизайнів з меню</h2><p data-en="Illustrations of the sets we do. In a real project the studio adds photographs of its own work here.">Ілюстрації наборів, які ми робимо. У реальному проєкті тут стояли б фото робіт студії.</p></div>
+    <ul class="gal" id="gal"></ul>
+  </div>
+</section>
+
+<section class="sec" id="visit" aria-labelledby="vs-h">
+  <div class="wrap">
+    <div class="head"><h2 id="vs-h" data-en="How a visit goes">Як проходить візит</h2><p data-en="No surprises: you know the time, the price and what happens at each step.">Без сюрпризів: ви знаєте час, ціну й що відбувається на кожному кроці.</p></div>
+    <ol class="steps">
+      <li><b>01</b><h3 data-en="Confirmation">Підтвердження</h3><p data-en="In Telegram we confirm the slot and send the exact address. A day before, a reminder.">У Telegram підтверджуємо віконце й надсилаємо точну адресу. За день до візиту нагадування.</p></li>
+      <li><b>02</b><h3 data-en="Consultation, 5 minutes">Консультація, 5 хвилин</h3><p data-en="You choose shape, length and shade from the swatches. We name the final price.">Ви обираєте форму, довжину й відтінок за зразками. Називаємо підсумкову ціну.</p></li>
+      <li><b>03</b><h3 data-en="The procedure">Процедура</h3><p data-en="The master opens a sealed tool pack in front of you. Water, tea and a charger are at the table.">Майстер розкриває запечатаний набір інструментів при вас. На столі вода, чай і зарядка.</p></li>
+      <li><b>04</b><h3 data-en="Payment and next visit">Оплата і наступний запис</h3><p data-en="Card or cash. If you want, we book the correction in 3 to 4 weeks right away.">Картка або готівка. За бажанням одразу записуємо на корекцію через 3–4 тижні.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="clean" aria-labelledby="cl-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="cl-h" data-en="Sterilisation and rules">Стерилізація і правила</h2>
+      <p class="sub" data-en="What happens to the tools between clients, and the few rules that keep the schedule fair.">Що відбувається з інструментами між клієнтками і кілька правил, які тримають розклад чесним.</p>
+    </div>
+    <div class="two__c">
+      <h3 data-en="Tools">Інструменти</h3>
+      <ul class="ticks">
+        <li data-en="Metal tools: disinfection, pre-sterilisation cleaning, dry-heat sterilisation.">Металеві інструменти: дезінфекція, передстерилізаційне чищення, сухожарова стерилізація.</li>
+        <li data-en="Packs are sealed in craft bags and opened in front of the client.">Набори запечатуємо в крафт-пакети й розкриваємо при клієнтці.</li>
+        <li data-en="Files, buffers and towels are single use.">Пилки, баф і рушники одноразові.</li>
+        <li data-en="The table is wiped with disinfectant after every visit.">Стіл після кожного візиту обробляємо дезінфектором.</li>
+      </ul>
+      <h3 data-en="Rules">Правила</h3>
+      <ul class="ticks">
+        <li data-en="Reschedule at least 24 hours ahead and the slot is kept for you.">Перенесення за 24 години і більше, віконце збережеться за вами.</li>
+        <li data-en="Late by more than 15 minutes: we shorten the procedure or move it.">Запізнення понад 15 хвилин: скорочуємо процедуру або переносимо.</li>
+        <li data-en="If polish lifts within 7 days, we fix it for free.">Якщо покриття відшарується в перші 7 днів, виправимо безкоштовно.</li>
+        <li data-en="With a fungal or skin infection, please see a doctor first. We cannot work on those nails.">З грибковим чи шкірним ураженням спершу до лікаря. На таких нігтях ми не працюємо.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="where" aria-labelledby="wh-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="wh-h" data-en="Hours and location">Години і де нас знайти</h2>
+      <p class="sub" data-en="The concept uses a placeholder address. The real studio's address goes here, with a map.">У концепті умовна адреса. У реальному проєкті тут адреса студії і мапа.</p>
+    </div>
+    <div class="two__c">
+      <table class="hrs"><tbody><tr><th data-en="Mon–Sat">Пн–Сб</th><td>10:00–20:00</td></tr><tr><th data-en="Sun">Нд</th><td>11:00–18:00</td></tr><tr><th data-en="Holidays">Свята</th><td data-en="Posted in Telegram">Оголошуємо в Telegram</td></tr></tbody></table>
+      <p class="addr"><b data-en="Kyiv, Podil">Київ, Поділ</b><br><span data-en="Ground floor, separate entrance from the courtyard. The exact address comes with the booking confirmation.">Перший поверх, окремий вхід із двору. Точну адресу надсилаємо в підтвердженні запису.</span></p>
+      <a class="btn btn--line" href="#book" data-en="Choose a time">Обрати час</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="faq" aria-labelledby="fq-h">
+  <div class="wrap two">
+    <h2 id="fq-h" data-en="Questions before the first visit">Питання перед першим візитом</h2>
+    <div class="two__c acc" id="acc">
+      <details><summary data-en="How long does gel polish last?">Скільки тримається гель-лак?</summary><p data-en="Usually 2 to 3 weeks on natural nails. It depends on nail growth and daily load, so the master says it at the consultation.">Зазвичай 2–3 тижні на власних нігтях. Залежить від росту нігтя й щоденного навантаження, тому майстер скаже це на консультації.</p></details>
+      <details><summary data-en="Can I bring my own reference?">Можна принести свій референс?</summary><p data-en="Yes, a photo is enough. The master tells you honestly what can be repeated and how much the design costs.">Так, достатньо фото. Майстер чесно скаже, що можна повторити і скільки коштує дизайн.</p></details>
+      <details><summary data-en="Do you remove polish done elsewhere?">Знімаєте покриття з інших салонів?</summary><p data-en="Yes. Removal is included when you book a new coating the same day.">Так. Зняття входить у вартість, якщо ви записані на нове покриття в той самий день.</p></details>
+      <details><summary data-en="How do I pay?">Як оплатити?</summary><p data-en="After the procedure, by card or cash. No prepayment for a regular slot.">Після процедури, карткою або готівкою. Для звичайного віконця без передоплати.</p></details>
+      <details><summary data-en="What if I need to cancel?">Що, якщо треба скасувати запис?</summary><p data-en="Message us in Telegram at least 24 hours ahead and the slot goes to someone else. Last-minute cancellations happen; just tell us.">Напишіть у Telegram за 24 години і більше, і віконце піде іншій клієнтці. Буває, що плани змінюються в останню мить; просто повідомте нас.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft__in">
+    <div><p class="ft__b"><i class="logo__m" aria-hidden="true"></i><span data-en="Lakmus">Лакмус</span></p><p class="ft__n" data-en="Concept of a nail studio website. The studio, masters and address are fictional.">Концепт сайту нігтьової студії. Студія, майстри й адреса вигадані.</p></div>
+    <a class="btn btn--acid" href="#book" data-en="Choose a time">Обрати час</a>
+  </div>
+</footer>
+<div class="dock"><a class="btn btn--acid btn--full" href="#book" data-en="Choose a time">Обрати час</a></div>
+<script src="app.js"></script>
+</body>
+</html>
