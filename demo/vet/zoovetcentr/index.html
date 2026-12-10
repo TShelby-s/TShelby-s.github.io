@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ветклініка «ЗооВетЦентр», Бориспіль — концепт нової головної</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nails/fonts.css">
+<style>
+:root{
+  --paper:#F2F4F0; --card:#FFFFFF; --ink:#17201C; --muted:#5A6862; --line:#D6DDD8;
+  --accent:#2B5FA6; --accent-ink:#ffffff;
+  --open:#1C8A4E; --closed:#B0402C;
+  --r-s:10px; --r-l:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.concept{background:var(--ink);color:#E7ECE9;font-size:14px;line-height:1.4;padding:10px 0}
+.concept .wrap{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.concept a{color:#fff;text-underline-offset:3px}
+
+/* HERO */
+.hero{padding:36px 0 28px}
+.hero .wrap{display:grid;gap:28px}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 12px}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--closed);flex:none}
+.status.is-open i{background:var(--open);box-shadow:0 0 0 0 rgba(28,138,78,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(28,138,78,0)}100%{box-shadow:0 0 0 0 rgba(28,138,78,0)}}
+.kind{margin-top:22px;color:var(--muted);font-size:17px}
+h1{font:700 clamp(44px,10vw,96px)/.95 Unbounded,sans-serif;letter-spacing:-.035em;margin:6px 0 18px;color:var(--accent);white-space:nowrap}
+.lead{font-size:19px;max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:var(--r-s);
+  font:600 17px Onest,sans-serif;text-decoration:none;border:2px solid var(--accent);cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{background:transparent;color:var(--accent)}
+.btn svg{width:20px;height:20px}
+.where{margin-top:22px;color:var(--muted)}
+.where a{color:var(--ink);font-weight:600;text-underline-offset:4px}
+
+.side{display:grid;gap:14px;align-content:start}
+.photo{border-radius:var(--r-l);overflow:hidden;aspect-ratio:4/3;background:#dfe5e1}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.today{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:22px}
+.today h2{font:600 15px Onest,sans-serif;color:var(--muted);margin-bottom:6px}
+.today .big{font:700 34px/1.1 Unbounded,sans-serif;letter-spacing:-.02em}
+.today .note{margin-top:8px;color:var(--muted);font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:15px}
+
+/* TRIAGE */
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2.sec{font:700 clamp(26px,4.4vw,38px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;margin-bottom:10px}
+.sub{color:var(--muted);max-width:52ch;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:500 16px Onest,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--line);
+  border-radius:999px;padding:11px 18px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.urgent{display:none;margin-top:18px;border-left:4px solid var(--closed);background:#FBEDEA;padding:16px 18px;border-radius:0 var(--r-s) var(--r-s) 0;max-width:620px}
+.urgent.show{display:block}
+.urgent b{display:block;margin-bottom:4px}
+.urgent a{font-weight:700;white-space:nowrap}
+
+/* FORM */
+.book{display:grid;gap:28px}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;display:grid;gap:20px}
+fieldset{border:0;display:grid;gap:10px}
+legend,label.l{font-weight:600;font-size:15px;margin-bottom:8px}
+input[type=text],input[type=tel],textarea{width:100%;font:17px Onest,sans-serif;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r-s);background:var(--paper);color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:88px;resize:vertical}
+.two{display:grid;gap:16px}
+.err{color:var(--closed);font-size:14px;min-height:1em}
+.done{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:28px}
+.done.show{display:block}
+.done h3{font:700 26px/1.15 Unbounded,sans-serif;margin-bottom:10px;color:var(--accent)}
+.done p+p{margin-top:10px}
+.done small{display:block;margin-top:16px;color:var(--muted);font-size:14px}
+.book aside p{color:var(--muted);max-width:40ch}
+.book aside p+p{margin-top:12px}
+
+/* SERVICES */
+.svc{display:grid;gap:0;border-top:1px solid var(--line)}
+.svc div{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.svc b{font-weight:600;font-size:18px}
+.svc span{color:var(--muted);font-size:16px}
+
+/* HOURS */
+.hours{display:grid;gap:28px}
+table{border-collapse:collapse;width:100%;max-width:460px;font-variant-numeric:tabular-nums}
+td{padding:11px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right}
+tr.now td{font-weight:700;color:var(--accent)}
+.contacts p{margin-bottom:10px}
+.contacts a{font-weight:600}
+.branch{margin-top:18px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);max-width:460px}
+
+footer{padding:36px 0 110px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+/* sticky call bar on phones */
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(242,244,240,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.bar .btn{flex:1;min-height:50px;padding:0 12px}
+
+@media (min-width:860px){
+  .hero{padding:64px 0 52px}
+  .hero .wrap{grid-template-columns:1.25fr .9fr;align-items:end;gap:56px}
+  .book{grid-template-columns:.8fr 1.2fr;align-items:start}
+  .two{grid-template-columns:1fr 1fr}
+  .svc{grid-template-columns:1fr 1fr;column-gap:48px;border-top:0}
+  .svc div:nth-child(-n+2){border-top:1px solid var(--line)}
+  .hours{grid-template-columns:1fr 1fr}
+  .bar{display:none}
+  footer{padding-bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="concept"><div class="wrap">
+  <span>Це концепт нової головної сторінки для «ЗооВетЦентр». Ваш діючий сайт не змінено.</span>
+  <a href="https://tshelby-s.github.io/">Хто зробив</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="status" id="status" role="status"><i aria-hidden="true"></i><span>Перевіряємо графік…</span></p>
+    <p class="kind">Ветклініка у місті Бориспіль</p>
+    <h1>ЗооВетЦентр</h1>
+    <p class="lead" id="lead"></p>
+    <div class="cta">
+      <a class="btn btn-main" id="call1" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Подзвонити</span></a>
+      <a class="btn btn-ghost" href="#book">Записатися онлайн</a>
+    </div>
+    <p class="where" id="where"></p>
+  </div>
+  <div class="side" id="side"></div>
+</div></header>
+
+<section id="help"><div class="wrap">
+  <h2 class="sec">З чим ви звертаєтесь?</h2>
+  <p class="sub">Оберіть, і ми підготуємо заявку. Якщо тварині погано просто зараз, краще одразу подзвонити.</p>
+  <div class="chips" id="reasons"></div>
+  <div class="urgent" id="urgent" role="alert">
+    <b>Не чекайте, поки вам передзвонять.</b>
+    Телефонуйте зараз: <a id="call2" href="#"></a>. Скажіть, що їдете, і лікар підготується до вашого приїзду.
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap book">
+  <aside>
+    <h2 class="sec">Запис на прийом</h2>
+    <p>Заповніть заявку за хвилину. Адміністратор передзвонить, уточнить час і скаже, що взяти з собою.</p>
+    <p>Не любите форми? Просто подзвоніть: <a id="call3" href="#"></a></p>
+  </aside>
+  <div>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Кого ведете</legend>
+        <div class="chips" data-group="pet">
+          <button type="button" class="chip" aria-pressed="false">Кіт</button>
+          <button type="button" class="chip" aria-pressed="false">Собака</button>
+          <button type="button" class="chip" aria-pressed="false">Інша тварина</button>
+        </div>
+      </fieldset>
+      <div>
+        <label class="l" for="why">Що турбує або яка послуга</label>
+        <textarea id="why" placeholder="Наприклад: друге щеплення, кошеняті 3 місяці"></textarea>
+      </div>
+      <fieldset>
+        <legend>Коли зручно</legend>
+        <div class="chips" data-group="day">
+          <button type="button" class="chip" aria-pressed="false">Сьогодні</button>
+          <button type="button" class="chip" aria-pressed="false">Завтра</button>
+          <button type="button" class="chip" aria-pressed="false">Інший день</button>
+        </div>
+      </fieldset>
+      <div class="two">
+        <div><label class="l" for="nm">Ваше ім'я</label><input id="nm" type="text" autocomplete="given-name"></div>
+        <div><label class="l" for="ph">Телефон</label><input id="ph" type="tel" autocomplete="tel" placeholder="+380"></div>
+      </div>
+      <p class="err" id="err" aria-live="polite"></p>
+      <button class="btn btn-main" type="submit">Надіслати заявку</button>
+    </form>
+    <div class="done" id="done" tabindex="-1">
+      <h3>Заявку надіслано</h3>
+      <p id="doneText"></p>
+      <p>Якщо щось зміниться, телефонуйте: <a id="call4" href="#"></a></p>
+      <small>У концепті заявка нікуди не відправляється. На робочому сайті вона одразу приходить адміністратору у Viber, Telegram або на пошту, як вам зручніше.</small>
+    </div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2 class="sec">Послуги</h2>
+  <p class="sub">Ціни на прийом залежать від тварини та обстеження. Орієнтир назве адміністратор телефоном.</p>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section id="hours"><div class="wrap hours">
+  <div>
+    <h2 class="sec">Графік</h2>
+    <table id="tbl"></table>
+  </div>
+  <div class="contacts">
+    <h2 class="sec">Як нас знайти</h2>
+    <p id="addr"></p>
+    <p id="phones"></p>
+    <div id="branch"></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Концепт підготовлено як приклад того, як може виглядати сайт «ЗооВетЦентр». Тексти та контакти взято з вашого чинного сайту.</p>
+</div></footer>
+
+<div class="bar">
+  <a class="btn btn-main" id="call5" href="#">Подзвонити</a>
+  <a class="btn btn-ghost" href="#book">Записатися</a>
+</div>
+
+<script>
+const C = {"slug": "zoovetcentr", "name": "ЗооВетЦентр", "kind": "Ветклініка", "city": "Бориспіль", "address": "вул. Польова, 26/2", "maps": "https://www.google.com/maps/search/?api=1&query=%D0%97%D0%BE%D0%BE%D0%92%D0%B5%D1%82%D0%A6%D0%B5%D0%BD%D1%82%D1%80+%D0%91%D0%BE%D1%80%D0%B8%D1%81%D0%BF%D1%96%D0%BB%D1%8C+%D0%9F%D0%BE%D0%BB%D1%8C%D0%BE%D0%B2%D0%B0+26", "phones": ["(099) 07-08-006", "(067) 32-92-905"], "accent": "#2B5FA6", "hours": [["08:00", "20:00"], ["08:00", "20:00"], ["08:00", "20:00"], ["08:00", "20:00"], ["08:00", "20:00"], ["08:00", "20:00"], ["08:00", "20:00"]], "lead": "Терапія, хірургія, стаціонар і готель для тварин. Працюємо щодня, без вихідних.", "facts": ["Власне хірургічне відділення", "Реанімація та стаціонар", "Готель і грумінг на місці"], "services": [["Огляд і профілактика", "Диспансеризація, поради щодо харчування та догляду"], ["Вакцинація", "Щеплення за графіком і відмітка в паспорті тварини"], ["Хірургія", "Планові та невідкладні операції, стерилізація"], ["Діагностика", "Лабораторні аналізи та УЗД"], ["Стоматологія", "Огляд, чистка, видалення зубів"], ["Реанімація", "Інтенсивна терапія у важких станах"], ["Стаціонар", "Нагляд і реабілітація після операцій"], ["Чіпування", "Мікрочіп з 15-значним номером на все життя"], ["Готель для тварин", "Коли ви у від'їзді"], ["Грумінг", "Стрижка, купання, догляд за кігтями"]]};
+const $ = s => document.querySelector(s);
+const telHref = p => { const d = p.replace(/\D/g,''); return 'tel:+' + (d.startsWith('38') ? d : '38' + d); };
+const main = C.phones[0];
+['#call1','#call5'].forEach(s => $(s).href = telHref(main));
+['#call2','#call3','#call4'].forEach(s => { $(s).href = telHref(main); $(s).textContent = main; });
+
+$('#lead').textContent = C.lead;
+/* fit the clinic name on one line */
+function fitName(){ const h=$('h1'); h.style.fontSize=''; let f=parseFloat(getComputedStyle(h).fontSize);
+  while(h.scrollWidth>h.clientWidth && f>26){ f-=2; h.style.fontSize=f+'px'; } }
+document.fonts.ready.then(fitName); addEventListener('resize', fitName);
+$('#where').innerHTML = '';
+$('#where').append(C.city + ', ' + C.address + '. ');
+const m = document.createElement('a'); m.href = C.maps; m.target = '_blank'; m.rel = 'noopener'; m.textContent = 'Прокласти маршрут';
+$('#where').append(m);
+
+/* side: photo (if any) + today card + facts */
+const side = $('#side');
+if (C.photo) {
+  const f = document.createElement('div'); f.className = 'photo';
+  const im = new Image(); im.src = C.photo; im.alt = C.photo_alt || ''; im.loading = 'eager';
+  im.onerror = () => f.remove();
+  f.append(im); side.append(f);
+}
+const today = document.createElement('div'); today.className = 'today';
+today.innerHTML = '<h2>Сьогодні</h2><p class="big" id="tBig"></p><p class="note" id="tNote"></p>';
+side.append(today);
+const facts = document.createElement('ul'); facts.className = 'facts';
+C.facts.forEach(x => { const li = document.createElement('li'); li.textContent = x; facts.append(li); });
+side.append(facts);
+
+/* live open/closed status in Kyiv time */
+const DAYS = ['Понеділок','Вівторок','Середа','Четвер',"П'ятниця",'Субота','Неділя'];
+const DAYS_ACC = ['у понеділок','у вівторок','у середу','у четвер',"у п'ятницю",'у суботу','у неділю'];
+function kyivNow(){
+  const p = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  const wd = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday'));
+  return {wd, min: (+g('hour') % 24) * 60 + (+g('minute'))};
+}
+const toMin = s => { const [h,m] = s.split(':'); return h*60 + +m; };
+function status(){
+  const {wd, min} = kyivNow();
+  const [o, c] = C.hours[wd];
+  const el = $('#status');
+  $('#tBig').textContent = o + '–' + c;
+  if (min >= toMin(o) && min < toMin(c)) {
+    el.classList.add('is-open');
+    el.querySelector('span').textContent = 'Відчинено, приймаємо до ' + c;
+    const left = toMin(c) - min;
+    $('#tNote').textContent = left <= 60 ? 'До закриття менше години. Краще подзвонити перед виїздом.' : 'Можна приїхати без запису, але з записом швидше.';
+  } else {
+    el.classList.remove('is-open');
+    let d = wd, label;
+    if (min < toMin(o)) { label = 'сьогодні о ' + o; }
+    else { d = (wd + 1) % 7; label = (d === (wd+1)%7 ? 'завтра' : DAYS_ACC[d]) + ' о ' + C.hours[d][0]; }
+    el.querySelector('span').textContent = 'Зачинено. Відчинимо ' + label;
+    $('#tNote').textContent = 'Залиште заявку зараз, і вам передзвонять, щойно клініка відкриється.';
+  }
+  [...$('#tbl').rows].forEach((r,i) => r.classList.toggle('now', i === wd));
+}
+
+/* hours table */
+C.hours.forEach((h,i) => {
+  const r = $('#tbl').insertRow(); r.insertCell().textContent = DAYS[i]; r.insertCell().textContent = h[0] + '–' + h[1];
+});
+status(); setInterval(status, 60000);
+
+/* contacts */
+$('#addr').textContent = 'м. ' + C.city + ', ' + C.address;
+C.phones.forEach((p,i) => {
+  const a = document.createElement('a'); a.href = telHref(p); a.textContent = p;
+  $('#phones').append(a); if (i < C.phones.length - 1) $('#phones').append(document.createElement('br'));
+});
+if (C.branch) {
+  const b = C.branch;
+  $('#branch').innerHTML = '<div class="branch"><b></b><p></p><p></p><a></a></div>';
+  const bx = $('#branch .branch');
+  bx.querySelector('b').textContent = b.name;
+  bx.querySelectorAll('p')[0].textContent = b.address;
+  bx.querySelectorAll('p')[1].textContent = b.hours;
+  const a = bx.querySelector('a'); a.href = telHref(b.phone); a.textContent = b.phone;
+}
+
+/* services */
+C.services.forEach(([n,d]) => {
+  const x = document.createElement('div'); x.innerHTML = '<b></b><span></span>';
+  x.querySelector('b').textContent = n; x.querySelector('span').textContent = d; $('#svc').append(x);
+});
+
+/* triage reasons */
+const REASONS = [
+  ['Планове щеплення', 'Планове щеплення', false],
+  ['Не їсть, млявий', 'Не їсть, млявий, ', false],
+  ['Блювота або пронос', 'Блювота / пронос, ', false],
+  ['Травма, кровотеча', '', true],
+  ['Отруєння', '', true],
+  ['Стерилізація', 'Стерилізація / кастрація', false],
+  ['Чіпування', 'Чіпування', false],
+  ['Інше', '', false]
+];
+REASONS.forEach(([label, text, urgent]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.setAttribute('aria-pressed','false');
+  b.onclick = () => {
+    document.querySelectorAll('#reasons .chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('#urgent').classList.toggle('show', urgent);
+    if (urgent) return;
+    if (text) $('#why').value = text;
+    $('#book').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    setTimeout(() => $('#why').focus({preventScroll:true}), 450);
+  };
+  $('#reasons').append(b);
+});
+
+/* chip groups in form */
+document.querySelectorAll('[data-group] .chip').forEach(b => b.onclick = () => {
+  b.parentElement.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const phone = $('#ph').value.replace(/\D/g,'');
+  if (phone.length < 9) { $('#err').textContent = 'Вкажіть номер телефону, щоб адміністратор міг вам передзвонити.'; $('#ph').focus(); return; }
+  $('#err').textContent = '';
+  const pet = document.querySelector('[data-group=pet] [aria-pressed=true]');
+  const day = document.querySelector('[data-group=day] [aria-pressed=true]');
+  const name = $('#nm').value.trim();
+  const {min, wd} = kyivNow(); const [o,c] = C.hours[wd];
+  const open = min >= toMin(o) && min < toMin(c);
+  $('#doneText').textContent = (name ? name + ', д' : 'Д') + 'якуємо. ' +
+    (open ? 'Адміністратор передзвонить протягом 15 хвилин' : 'Клініка зараз зачинена, тож адміністратор передзвонить одразу після відкриття') +
+    (pet ? ' щодо прийому: ' + pet.textContent.toLowerCase() : '') + (day ? ', ' + day.textContent.toLowerCase() : '') + '.';
+  $('#form').style.display = 'none';
+  $('#done').classList.add('show'); $('#done').focus();
+};
+</script>
+</body>
+</html>
