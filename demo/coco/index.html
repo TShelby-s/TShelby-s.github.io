@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вікторія Володіна — онлайн-курси манікюру</title>
+<meta name="description" content="Онлайн-курси манікюру від Вікторії Володіної: гель, кутикула, верхні форми, тіпси, манікюр без відшарувань. 9 років практики, студія в Києві.">
+<meta name="theme-color" content="#141112">
+<meta property="og:title" content="Онлайн-курси манікюру — Вікторія Володіна">
+<meta property="og:description" content="Курси, після яких нігті тримаються. Постійний доступ і сертифікат.">
+<meta property="og:image" content="hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141112; --bg2:#1d1819; --line:#2e2628; --ink:#f4ece8; --mute:#b3a4a8;
+  --pink:#ef4a86; --pink2:#ff7aa8; --wine:#7a1631; --cream:#f4ece8;
+  --r:22px; --wrap:min(1200px, calc(100% - 48px));
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:12px;top:-60px;background:var(--pink);color:#fff;padding:10px 16px;border-radius:10px;z-index:100}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--pink2);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,64px);max-width:16ch}
+.script{font-family:"Marck Script",cursive;font-weight:400;color:var(--pink2);letter-spacing:0;line-height:1}
+.lead{color:var(--mute);font-size:clamp(17px,1.4vw,19px);max-width:46ch}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:700 16px/1 Manrope,sans-serif;cursor:pointer;border:0;transition:transform .18s var(--ease),background .25s,box-shadow .25s,color .25s}
+.btn:active{transform:scale(.97)}
+.btn-pink{background:var(--pink);color:#fff;box-shadow:0 10px 30px -10px rgba(239,74,134,.7)}
+.btn-pink:hover{background:var(--pink2);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #4a3f42}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink);transform:translateY(-2px)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdrop-filter .3s}
+.nav.solid{background:rgba(20,17,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:"Marck Script",cursive;font-size:30px;color:var(--ink)}
+.logo b{color:var(--pink)}
+.nav ul{display:flex;gap:30px;list-style:none;font-weight:500;font-size:15px}
+.nav ul a{position:relative;color:var(--mute);transition:color .2s}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1.5px;background:var(--pink);transition:right .3s var(--ease)}
+.nav ul a:hover{color:var(--ink)}.nav ul a:hover::after{right:0}
+.nav .btn{min-height:44px;padding:0 20px;font-size:14px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:104px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-12vw;top:10%;width:60vw;height:60vw;background:radial-gradient(closest-side,rgba(239,74,134,.22),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+.hero .script{font-size:clamp(34px,3.6vw,52px);margin-bottom:14px}
+.hero h1{font-size:clamp(40px,5.4vw,78px);margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero .lead{margin-bottom:34px}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.stats{display:flex;gap:40px;flex-wrap:wrap}
+.stats b{display:block;font:800 30px/1 Unbounded,sans-serif;margin-bottom:6px}
+.stats span{color:var(--mute);font-size:14px}
+.hero-pic{position:relative;justify-self:end;width:min(470px,100%)}
+.hero-pic .frame{border-radius:240px 240px var(--r) var(--r);overflow:hidden;aspect-ratio:475/560;background:var(--bg2)}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;background:rgba(29,24,25,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);padding:12px 18px 12px 12px;border-radius:18px;font-size:14px;line-height:1.3}
+.chip img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.chip b{display:block;font-size:15px}
+.chip.c1{left:-44px;bottom:22%}
+.chip.c2{right:-20px;top:16%;padding:12px 16px}
+.chip.c2 .script{font-size:26px;margin:0}
+
+/* entrance */
+[data-enter] .e{opacity:0;transform:translateY(18px);animation:in .9s var(--ease) forwards}
+[data-enter] .e:nth-child(2){animation-delay:.08s}[data-enter] .e:nth-child(3){animation-delay:.16s}[data-enter] .e:nth-child(4){animation-delay:.24s}[data-enter] .e:nth-child(5){animation-delay:.32s}
+.hero-pic.e{animation-delay:.2s!important}
+@keyframes in{to{opacity:1;transform:none}}
+
+section{position:relative}
+.sec{padding:120px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.sec-head .script{font-size:clamp(28px,2.6vw,38px);display:block;margin-bottom:12px}
+
+/* courses */
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.course{position:relative;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px 26px;min-height:360px;transition:transform .3s var(--ease),border-color .3s,background .3s}
+.course:hover{transform:translateY(-3px);border-color:#5a3a45;background:#221b1d}
+.course .tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--pink2);background:rgba(239,74,134,.12);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+.course h3{font-size:26px;line-height:1.08;margin-bottom:10px}
+.course .script{font-size:24px;margin-bottom:18px;color:var(--mute)}
+.course ul{list-style:none;display:grid;gap:9px;font-size:15px;color:#d9ccd0;margin-bottom:26px}
+.course li{display:flex;gap:10px}.course li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--pink)}
+.course .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px;border-top:1px solid var(--line)}
+.price{font:800 24px/1 Unbounded,sans-serif}
+.price small{display:block;font:500 13px Manrope,sans-serif;color:var(--mute);margin-bottom:6px}
+.course .btn{min-height:46px;padding:0 20px;font-size:14px}
+.course.hot{background:linear-gradient(160deg,#3a1222,#1d1819 60%);border-color:#6b2a42}
+.lesson{margin-top:18px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--cream);color:#1a1213;border-radius:var(--r);padding:26px 30px;transition:transform .3s var(--ease)}
+.lesson:hover{transform:translateY(-3px)}
+.lesson .ico{width:58px;height:58px;border-radius:16px;background:var(--wine);display:grid;place-items:center;color:#fff}
+.lesson h3{font-size:20px;margin-bottom:4px}
+.lesson p{font-size:15px;color:#5a4a4e}
+.lesson .price{color:var(--wine)}
+.lesson .btn{background:#1a1213;color:#fff;min-height:48px}
+.lesson .btn:hover{background:var(--wine);transform:translateY(-2px)}
+
+/* works moment */
+.works{padding:120px 0;background:var(--cream);color:#1a1213;overflow:hidden}
+.works .big{font:800 clamp(44px,8.6vw,132px)/.92 Unbounded,sans-serif;letter-spacing:-.035em;margin-bottom:12px}
+.works .big .script{font-size:.62em;color:var(--pink);display:inline-block;transform:translateY(-.08em)}
+.works .row{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+.works .row p{max-width:34ch;color:#5a4a4e}
+.gal{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;height:min(62vh,560px)}
+.gal a{border-radius:var(--r);overflow:hidden;position:relative;background:#e6d8d3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.gal a:hover img{transform:scale(1.03)}
+.gal a:nth-child(2) img{object-position:50% 30%}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:center}
+.about-pic{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;position:relative}
+.about-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .7s var(--ease)}
+.about-pic:hover img{transform:scale(1.03)}
+.about h2{margin:14px 0 26px}
+.about .script.top{font-size:38px}
+.about p{color:#d9ccd0;margin-bottom:16px;max-width:52ch}
+.quote{margin-top:30px;padding:24px 28px;border-left:3px solid var(--pink);background:var(--bg2);border-radius:0 var(--r) var(--r) 0}
+.quote .script{font-size:30px;color:var(--ink)}
+.quote span{display:block;margin-top:8px;color:var(--mute);font-size:14px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;min-height:250px;display:flex;flex-direction:column}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:800 15px Unbounded,sans-serif;color:var(--pink);margin-bottom:auto;padding-bottom:40px}
+.step h3{font-size:19px;margin-bottom:10px;line-height:1.2}
+.step p{color:var(--mute);font-size:15px}
+
+/* faq + studio */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:700 18px/1.3 Manrope,sans-serif;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #4a3f42;position:relative;transition:transform .3s var(--ease),border-color .2s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s var(--ease)}
+details[open] summary i{border-color:var(--pink)}details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+summary:hover i{border-color:var(--ink)}
+details p{color:var(--mute);padding:0 50px 24px 0;max-width:60ch}
+.studio{background:linear-gradient(170deg,#3a1222 0%,#1d1819 70%);border:1px solid #6b2a42;border-radius:28px;padding:40px 36px;position:sticky;top:100px}
+.studio .script{font-size:34px}
+.studio h3{font-size:30px;margin:10px 0 16px}
+.studio p{color:#d9ccd0;margin-bottom:26px}
+.studio .btn{width:100%;margin-bottom:12px}
+
+/* close */
+.close{padding:140px 0 120px;text-align:center}
+.close .script{font-size:clamp(34px,4vw,56px)}
+.close h2{margin:10px auto 26px;max-width:18ch;font-size:clamp(36px,5.4vw,76px)}
+.close .lead{margin:0 auto 36px}
+.close .acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{transition:color .2s}footer a:hover{color:var(--ink)}
+
+.bar{display:none}
+
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr 1fr;gap:36px}
+  .chip.c1{left:-20px}
+  .courses{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .about .wrap{gap:44px}
+}
+@media (max-width:820px){
+  :root{--wrap:calc(100% - 40px)}
+  .nav ul{display:none}
+  .hero{padding-top:92px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-pic{justify-self:center;width:min(380px,86%);order:-1}
+  .chip.c1{left:-14px;bottom:10%}.chip.c2{right:-14px}
+  .sec{padding:88px 0}
+  .sec-head{flex-direction:column;align-items:start;gap:18px}
+  .gal{grid-template-columns:1fr 1fr;height:auto}
+  .gal a{aspect-ratio:4/5}.gal a:first-child{grid-column:1/-1;aspect-ratio:16/11}
+  .works .row{flex-direction:column;align-items:start}
+  .about .wrap{grid-template-columns:1fr}
+  .about-pic{max-width:440px}
+  .two{grid-template-columns:1fr}
+  .studio{position:static}
+  .lesson{grid-template-columns:auto 1fr;}
+  .lesson .btn{grid-column:1/-1;width:100%}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .nav .btn{display:none}
+  .courses,.steps{grid-template-columns:1fr}
+  .course{min-height:0}
+  .hero .acts .btn{flex:1 1 100%}
+  .stats{gap:26px}.stats b{font-size:24px}
+  .close .acts .btn{width:100%}
+  .bar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;gap:10px;transform:translateY(140%);transition:transform .4s var(--ease)}
+  .bar.on{transform:none}
+  .bar .btn{flex:1;min-height:52px;font-size:15px}
+  footer{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-enter] .e{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#courses">Перейти до курсів</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="coco.manik, на початок">coco<b>.</b>manik</a>
+    <ul>
+      <li><a href="#courses">Курси</a></li>
+      <li><a href="#works">Роботи</a></li>
+      <li><a href="#about">Про мене</a></li>
+      <li><a href="#faq">Питання</a></li>
+    </ul>
+    <a class="btn btn-pink" href="#courses">Обрати курс</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" data-enter>
+    <div class="wrap">
+      <div>
+        <p class="script e">Вікторія Володіна</p>
+        <h1 class="e">Онлайн-курси манікюру, після яких нігті <em>тримаються</em></h1>
+        <p class="lead e">9 років пиляю і не втомилась. Вчу робити нігті, якими хизуються: без відшарувань, з ідеальною кутикулою та архітектурою, швидко і чисто.</p>
+        <div class="acts e">
+          <a class="btn btn-pink" href="#courses">Обрати курс</a>
+          <a class="btn btn-ghost" href="#studio">Записатися в студію</a>
+        </div>
+        <div class="stats e">
+          <div><b>9 років</b><span>практики щодня</span></div>
+          <div><b>26,5 тис.</b><span>підписниць в Instagram</span></div>
+          <div><b>6 курсів</b><span>з постійним доступом</span></div>
+        </div>
+      </div>
+      <div class="hero-pic e">
+        <div class="frame"><img src="hero.jpg" alt="Вікторія Володіна, майстриня манікюру, у своїй студії" width="475" height="535" fetchpriority="high"></div>
+        <div class="chip c1"><img src="nails-glitter.jpg" alt="" width="44" height="44"><div><b>Носибельність від 4 тижнів</b>курс «Без відшарувань»</div></div>
+        <div class="chip c2"><span class="script">як богиня</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="courses">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="script">онлайн-курси</span><h2>Оберіть техніку, яку хочете довести до ідеалу</h2></div>
+        <p class="lead">Кожен курс знятий так, щоб було видно абсолютно все. Доступ назавжди, електронний сертифікат після проходження.</p>
+      </div>
+      <div class="courses">
+        <article class="course hot">
+          <span class="tag">Хіт</span>
+          <h3>«Без відшарувань»</h3>
+          <p class="script">гарантія носибельності</p>
+          <ul>
+            <li>Прибираємо дії, що провокують відшарування</li>
+            <li>Матеріали під кожну ситуацію</li>
+            <li>Очевидні й неочевидні причини</li>
+            <li>Носибельність від 4 тижнів</li>
+          </ul>
+          <div class="foot"><div class="price"><small>вартість</small>— грн</div><a class="btn btn-pink" href="#buy">Придбати курс</a></div>
+        </article>
+        <article class="course">
+          <span class="tag">Гель</span>
+          <h3>PRO гелі</h3>
+          <p class="script">знатимеш про гелі все</p>
+          <ul>
+            <li>Детальний розбір: гелі та бази</li>
+            <li>Як укріпити під базу і під колір</li>
+            <li>Як зробити тонко, але міцно</li>
+            <li>Як не розтягувати процес</li>
+          </ul>
+          <div class="foot"><div class="price"><small>вартість</small>— грн</div><a class="btn btn-ghost" href="#buy">Придбати курс</a></div>
+        </article>
+        <article class="course">
+          <span class="tag">Кутикула</span>
+          <h3>Інстаграмна кутикула</h3>
+          <p class="script">чисті валики, як у пінтерест</p>
+          <ul>
+            <li>Робота на різних типах шкіри</li>
+            <li>Комбінована техніка</li>
+            <li>Мінімум інструментів</li>
+            <li>Зйомка в макро-режимі</li>
+          </ul>
+          <div class="foot"><div class="price"><small>вартість</small>— грн</div><a class="btn btn-ghost" href="#buy">Придбати курс</a></div>
+        </article>
+        <article class="course">
+          <span class="tag">Нарощування</span>
+          <h3>Верхні форми</h3>
+          <p class="script">техніка, в якій я нарощую</p>
+          <ul>
+            <li>Найпростіша техніка нарощування</li>
+            <li>Як підібрати форму</li>
+            <li>Який гель використовувати</li>
+            <li>Швидко, ідеально, без пиляння</li>
+          </ul>
+          <div class="foot"><div class="price"><small>вартість</small>— грн</div><a class="btn btn-ghost" href="#buy">Придбати курс</a></div>
+        </article>
+        <article class="course">
+          <span class="tag">Нарощування</span>
+          <h3>Гелеві тіпси</h3>
+          <p class="script">впорається навіть новачок</p>
+          <ul>
+            <li>Будь-яка довжина і форма</li>
+            <li>Підійде для нарощування собі</li>
+            <li>Майже ніякого опилу</li>
+            <li>Міцно і носибельно</li>
+          </ul>
+          <div class="foot"><div class="price"><small>вартість</small>— грн</div><a class="btn btn-ghost" href="#buy">Придбати курс</a></div>
+        </article>
+        <article class="course">
+          <span class="tag">Швидкість</span>
+          <h3>Манікюрна швидкість</h3>
+          <p class="script">мінус 30 хвилин</p>
+          <ul>
+            <li>Лайфхаки, що прискорять мінімум на 30 хв</li>
+            <li>Однотон за 50 хвилин — легко</li>
+            <li>Все з урахуванням укріплення</li>
+            <li>Сертифікат і постійний доступ</li>
+          </ul>
+          <div class="foot"><div class="price"><small>вартість</small>455 грн</div><a class="btn btn-ghost" href="#buy">Придбати курс</a></div>
+        </article>
+      </div>
+      <a class="lesson" href="#buy">
+        <span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z" fill="currentColor"/><path d="M8 21h8"/></svg></span>
+        <div><h3>Урок: реставрація верхніми формами</h3><p>30 хвилин: укріплення, ремонт, підняття і архітектура нігтя — все в одному уроці. Сертифікат кожній учасниці.</p></div>
+        <span class="btn">299 грн · Купити урок</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="works" id="works">
+    <div class="wrap">
+      <p class="big">Нігті, якими <span class="script">хизуються</span></p>
+      <div class="row">
+        <p class="lead" style="color:#5a4a4e">Ці роботи — те, чого навчитесь ви: чисті валики, тонке покриття, правильна архітектура і стійкість від 3,5 тижнів.</p>
+        <a class="btn btn-pink" href="https://www.instagram.com/coco.manik/" target="_blank" rel="noopener">Більше робіт в Instagram</a>
+      </div>
+      <div class="gal">
+        <a href="https://www.instagram.com/coco.manik/" target="_blank" rel="noopener" aria-label="Мигдалеві нігті молочного кольору"><img src="nails-milk.jpg" alt="Довгі мигдалеві нігті молочного кольору" loading="lazy" width="475" height="570"></a>
+        <a href="https://www.instagram.com/coco.manik/" target="_blank" rel="noopener" aria-label="Червоне покриття з блиском"><img src="nails-glitter.jpg" alt="Квадратні нігті з червоним блискучим покриттям" loading="lazy" width="475" height="520"></a>
+        <a href="https://www.instagram.com/coco.manik/" target="_blank" rel="noopener" aria-label="Вишневий короткий манікюр"><img src="nails-cherry.jpg" alt="Короткий манікюр насиченого вишневого кольору" loading="lazy" width="475" height="800"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec about" id="about">
+    <div class="wrap">
+      <div class="about-pic"><img src="about.jpg" alt="Вікторія Володіна розповідає про навчання" loading="lazy" width="475" height="585"></div>
+      <div>
+        <p class="script top">привіт, я Віка</p>
+        <h2>Роблю нігті як богиня і вчу цьому вас</h2>
+        <p>Я майстриня з Києва, 9 років щодня за столом. Нещодавно переїхала в нову студію coco.manik.studio — тут приймаю клієнток і знімаю уроки.</p>
+        <p>На курсах показую тільки ті техніки, якими працюю сама: без зайвої теорії, крупним планом і з відповідями на питання, які зазвичай соромно поставити.</p>
+        <div class="quote"><p class="script">Не скромна? — Зате на Audi</p><span>з мого Instagram, і це про результат навчання</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="script">як це працює</span><h2>Від оплати до першої ідеальної роботи</h2></div>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Обираєте курс</h3><p>Або пишете мені в Direct — підкажу, з чого почати саме вам.</p></div>
+        <div class="step"><h3>Отримуєте доступ</h3><p>Одразу після оплати. Доступ до курсу постійний, без обмежень за часом.</p></div>
+        <div class="step"><h3>Повторюєте за мною</h3><p>Все знято крупно, в макро-режимі. Можна переглядати скільки завгодно.</p></div>
+        <div class="step"><h3>Отримуєте сертифікат</h3><p>Електронний сертифікат після проходження — для портфоліо і довіри клієнток.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-top:40px">
+    <div class="wrap two">
+      <div>
+        <span class="script" style="font-size:34px;display:block;margin-bottom:12px">питання</span>
+        <h2 style="margin-bottom:30px">Що питають перед покупкою</h2>
+        <details open><summary>Чи підійде курс новачку?<i></i></summary><p>Так. «Гелеві тіпси» впорається пройти навіть новачок, а «Манікюрна швидкість» і «Без відшарувань» прокачають тих, хто вже працює.</p></details>
+        <details><summary>Скільки діє доступ?<i></i></summary><p>Доступ постійний — курс залишається з вами, можна повертатися до уроків коли завгодно.</p></details>
+        <details><summary>Чи буде сертифікат?<i></i></summary><p>Так, електронний сертифікат кожній учасниці після проходження.</p></details>
+        <details><summary>Можна поставити питання по ходу?<i></i></summary><p>Пишіть мені в Direct — відповідаю особисто.</p></details>
+      </div>
+      <aside class="studio" id="studio">
+        <p class="script">студія в Києві</p>
+        <h3>Хочете манікюр у мене?</h3>
+        <p>Приймаю клієнток у новій студії coco.manik.studio. Напишіть зручний день — підберу віконце.</p>
+        <a class="btn btn-pink" href="https://www.instagram.com/coco.manik/" target="_blank" rel="noopener">Записатися в Instagram</a>
+        <a class="btn btn-ghost" href="https://www.tiktok.com/@coco.manik" target="_blank" rel="noopener">Дивитись TikTok</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="close" id="buy">
+    <div class="wrap">
+      <p class="script">ваш наступний рівень</p>
+      <h2>Нігті, які тримаються тижнями, починаються з одного курсу</h2>
+      <p class="lead">Оберіть техніку або напишіть мені — допоможу визначитися.</p>
+      <div class="acts">
+        <a class="btn btn-pink" href="#courses">Обрати курс</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/coco.manik/" target="_blank" rel="noopener">Написати в Direct</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© coco.manik · Вікторія Володіна, Київ</span>
+    <span><a href="https://www.instagram.com/coco.manik/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@coco.manik" target="_blank" rel="noopener">TikTok</a> · <a href="https://tshelby-s.github.io" target="_blank" rel="noopener">Сайт зроблено tshelby-s</a></span>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><a class="btn btn-pink" href="#courses">Обрати курс</a><a class="btn btn-ghost" style="background:#141112" href="#studio">Запис</a></div>
+
+<script>
+const nav=document.getElementById('nav'),bar=document.getElementById('bar');
+const on=()=>{const y=scrollY;nav.classList.toggle('solid',y>30);bar.classList.toggle('on',y>innerHeight*.7&&y<document.body.scrollHeight-innerHeight*1.4)};
+addEventListener('scroll',on,{passive:true});on();
+</script>
+</body>
+</html>
