@@ -1,0 +1,30 @@
+:root{--bg:#f5efe9;--alt:#ebe0d5;--card:#fbf8f5;--ink:#251b17;--mut:#6e6058;--acc:#8b2d3a;--acc-ink:#fff;--acc-text:#8b2d3a;--line:rgba(37,27,23,.14);--font-d:'Cormorant Garamond',Georgia,serif;--font-b:'Manrope',system-ui,sans-serif;--fw-d:600;--ls-d:-.015em}
+h1{font-size:clamp(46px,6.6vw,92px)}
+h1 em,h2 em{font-style:italic;color:var(--acc)}
+.hero .ph{aspect-ratio:4/5;max-height:76svh;margin-left:auto;width:100%}
+.course-card h3{margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.skills .card{padding:0;overflow:hidden;gap:0}
+.skills .card .ph{margin:0;border-radius:0;aspect-ratio:4/5}
+.skills .card div{padding:22px 24px 26px}
+.skills .card b{display:block;font:600 26px/1.1 var(--font-d);margin-bottom:6px}
+.place{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,5vw,72px);align-items:end}
+@media (max-width:900px){.place{grid-template-columns:1fr}}
+.inc{list-style:none;display:grid;gap:14px}
+.inc li{display:flex;gap:14px;align-items:flex-start}
+.inc li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.pricebox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,40px);display:grid;gap:20px}
+.pricebox .big{font:600 clamp(48px,5vw,64px)/1 var(--font-d);color:var(--acc)}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;min-height:44px;margin-bottom:10px}
+@media (hover:hover){.back:hover{color:var(--ink)}}
+.formwrap{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,80px);align-items:start}
+@media (max-width:900px){.formwrap{grid-template-columns:1fr}}
+.formwrap .ph{position:sticky;top:96px;aspect-ratio:4/5}
+@media (max-width:900px){.formwrap .ph{position:static;aspect-ratio:16/10}}
+.ok{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,40px)}
+.ok h2{margin-bottom:16px}
+.dark .type-moment em{color:#e7b8a6}
+.dark .btn{--acc:#f5efe9;--acc-ink:#251b17}
