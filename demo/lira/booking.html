@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Онлайн-запис: клініка «Ліра», Київ</title>
+<meta name="description" content="Запис до лікаря на конкретний день і час. Ціна візиту видно одразу.">
+<meta name="page-type" content="service"><meta name="site-kind" content="other">
+<meta name="theme-color" content="#f3f6f5">
+<meta property="og:title" content="Онлайн-запис: клініка «Ліра», Київ"><meta property="og:description" content="Запис до лікаря на конкретний день і час. Ціна візиту видно одразу."><meta property="og:image" content="https://images.pexels.com/photos/33812025/pexels-photo-33812025.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230e5a54%27/%3E%3Cpath d=%27M16 9v14M9 16h14%27 stroke=%27white%27 stroke-width=%273.5%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit/base.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+<header class="nav"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Клініка Ліра, на головну"><i></i>Ліра</a>
+<ul class="nav-links">
+<li><a href="index.html#dirs">Напрями</a></li>
+<li><a href="services.html">Ціни</a></li>
+<li><a href="doctors.html">Лікарі</a></li>
+<li><a href="index.html#visit">Контакти</a></li>
+<li class="m-only"><a class="btn" href="booking.html">Записатися на прийом</a></li>
+</ul>
+<a class="btn sm" href="booking.html">Записатися</a>
+<button class="burger" type="button" aria-expanded="false" aria-label="Відкрити меню"><span></span></button>
+</div></header>
+<main id="main">
+<section class="pagehead" data-enter><div class="wrap"><div>
+<a class="back" href="index.html"><span aria-hidden="true">←</span> На головну</a>
+<h1>Запис на прийом</h1>
+<p class="lead">Чотири кроки і ваші контакти. Адміністратор підтвердить запис повідомленням.</p>
+</div></div></section>
+<section style="padding-top:0">
+<div class="wrap book">
+<div>
+<form class="form" id="bk" novalidate>
+<fieldset class="field" data-req><legend><span class="step-n">1</span>Напрям</legend><div class="chips" id="b-dir"></div><p class="err">Оберіть напрям</p></fieldset>
+<fieldset class="field" data-req><legend><span class="step-n">2</span>Лікар</legend><div class="chips" id="b-doc"><p class="mut">Спочатку оберіть напрям</p></div><p class="err">Оберіть лікаря</p></fieldset>
+<fieldset class="field" data-req><legend><span class="step-n">3</span>День</legend><div class="chips days" id="b-day"></div><p class="err">Оберіть день</p></fieldset>
+<fieldset class="field" data-req><legend><span class="step-n">4</span>Час</legend><div class="chips slots" id="b-time"><p class="mut">Спочатку оберіть лікаря і день</p></div><p class="err">Оберіть вільний час</p></fieldset>
+<div class="grid g2">
+<div class="field" data-req><label for="b-name">Ім’я пацієнта</label><input id="b-name" autocomplete="name" data-kind="name" placeholder="Ім’я і прізвище"><p class="err">Напишіть ім’я</p></div>
+<div class="field" data-req><label for="b-phone">Телефон</label><input id="b-phone" type="tel" inputmode="tel" autocomplete="tel" data-kind="phone" placeholder="Для підтвердження у Viber"><p class="err">Потрібно щонайменше 9 цифр</p></div>
+</div>
+<div><button class="btn" type="submit">Записатися <span class="arr" aria-hidden="true">→</span></button></div>
+</form>
+<div class="ok" id="b-ok" role="status" tabindex="-1">
+<h2>Вас записано</h2>
+<dl id="b-sum"></dl>
+<p class="mut">Підтвердження прийде у Viber за годину до прийому. Це демо-сайт, тому запис нікуди не надсилається.</p>
+<div class="actions" style="margin-top:26px"><a class="btn" href="index.html">На головну</a><a class="btn ghost" href="booking.html">Новий запис</a></div>
+</div>
+</div>
+<aside class="summary">
+<p class="mut">Ваш запис</p>
+<p class="total" id="b-total">0 грн</p>
+<ul id="b-list"><li class="mut">Оберіть напрям і лікаря</li></ul>
+<a class="btn ghost" href="services.html" id="b-edit" style="color:#f3f6f5;border-color:rgba(243,246,245,.35)">Змінити послуги</a>
+</aside>
+</div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="index.html"><i></i>Ліра</a><p class="mut" style="margin-top:14px;max-width:300px">Приватна клініка для дорослих і дітей: прийом лікаря, УЗД і аналізи в одному місці.</p></div>
+<div><h4>Пацієнтам</h4><ul><li><a href="services.html">Ціни і калькулятор</a></li><li><a href="doctors.html">Лікарі</a></li><li><a href="booking.html">Онлайн-запис</a></li></ul></div>
+<div><h4>Адреса</h4><ul><li>Київ, Печерськ</li><li>вул. Мечникова</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%20%D0%9C%D0%B5%D1%87%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%2C%20%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener">Відкрити на карті</a></li></ul></div>
+<div><h4>Графік</h4><ul><li data-assumed>Пн-Пт 8:00-21:00</li><li data-assumed>Сб-Нд 9:00-18:00</li><li>Аналізи з 8:00</li></ul></div>
+</div>
+<div class="bottom"><span>© <span data-year>2026</span> Клініка «Ліра». Концепт сайту, назва, лікарі і ціни - приклад. Фото: Pexels.</span><a class="demo-chip" href="https://tshelby-s.github.io/">Дизайн і розробка: <b>Andrii</b></a></div>
+</div></footer>
+<script src="../kit/kit.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+ var form=document.getElementById('bk'),$=function(i){return document.getElementById(i);};
+ var TIMES=['8:40','9:20','10:00','10:40','11:20','12:00','13:20','14:00','14:40','15:20','16:00','16:40','17:20','18:00'];
+ var qDoc=Kit.q('doc'),qDir=Kit.q('dir'),qS=(Kit.q('s')||'').split(',').filter(findSvc);
+ var docObj=DOCS.filter(function(d){return d.id===qDoc;})[0];if(docObj)qDir=docObj.dir;if(!qDir&&qS.length)qDir=findSvc(qS[0]).dir;
+ $('b-dir').innerHTML=Object.keys(DIRS).map(function(k){return '<label><input type="radio" name="dir" value="'+k+'"'+(k===qDir?' checked':'')+'><span>'+DIRS[k].name+'</span></label>';}).join('');
+ var days=Kit.days(7,false);
+ $('b-day').innerHTML=days.map(function(d,i){return '<label><input type="radio" name="day" value="'+d.key+'" data-label="'+d.label+'"><span>'+['Нд','Пн','Вт','Ср','Чт','Пт','Сб'][d.dow]+'<small>'+d.day+' '+d.mon+'</small></span></label>';}).join('');
+ function val(n){var e=form.querySelector('[name='+n+']:checked');return e?e.value:'';}
+ function docs(){var dir=val('dir');if(!dir){return;}var list=dir==='lab'?[{id:'lab',name:'Процедурний кабінет',role:'Забір аналізів'}]:DOCS.filter(function(d){return d.dir===dir;});
+  $('b-doc').innerHTML=list.map(function(d,i){return '<label><input type="radio" name="doc" value="'+d.id+'"'+(d.id===qDoc||list.length===1?' checked':'')+'><span>'+esc(d.name)+'</span></label>';}).join('');qDoc=null;}
+ function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return h;}
+ function slots(){var doc=val('doc'),day=val('day');if(!doc||!day){$('b-time').innerHTML='<p class="mut">Спочатку оберіть лікаря і день</p>';return;}
+  var h=hash(doc+day);$('b-time').innerHTML=TIMES.map(function(t,i){var busy=((h>>(i%9))+i*7)%3===0;return '<label><input type="radio" name="time" value="'+t+'"'+(busy?' disabled':'')+'><span>'+t+'</span></label>';}).join('');}
+ function summary(){var dir=val('dir'),items=qS.slice();if(dir&&!items.length)items=[DIRS[dir].svc[0][0]];var sum=0;
+  $('b-list').innerHTML=items.length?items.map(function(id){var s=findSvc(id);sum+=s.price;return '<li><span>'+esc(s.name)+'</span><span>'+money(s.price)+'</span></li>';}).join(''):'<li class="mut">Оберіть напрям і лікаря</li>';
+  $('b-total').textContent=money(sum);$('b-edit').href='services.html'+(items.length?'?s='+items.join(','):'');return {items:items,sum:sum};}
+ form.addEventListener('change',function(e){if(e.target.name==='dir'){qS=[];docs();slots();}if(e.target.name==='doc'||e.target.name==='day')slots();summary();});
+ docs();slots();summary();Kit.live(form);
+ form.addEventListener('submit',function(e){e.preventDefault();if(!Kit.validate(form))return;
+  var s=summary(),dl=form.querySelector('[name=doc]:checked').nextElementSibling.textContent,dy=form.querySelector('[name=day]:checked').dataset.label;
+  $('b-sum').innerHTML='<dt>Пацієнт</dt><dd>'+esc($('b-name').value.trim())+'</dd><dt>Лікар</dt><dd>'+esc(dl)+'</dd><dt>Коли</dt><dd>'+dy+', '+val('time')+'</dd><dt>Вартість</dt><dd>'+money(s.sum)+'</dd>';
+  form.style.display='none';var ok=$('b-ok');ok.classList.add('show');ok.focus();ok.scrollIntoView({behavior:'smooth',block:'start'});});
+})();
+</script>
+</body>
+</html>
