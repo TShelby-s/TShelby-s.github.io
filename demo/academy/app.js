@@ -15,6 +15,6 @@ var COURSES={
 };
 function img(id,w){return 'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w='+(w||900);}
 function money(n){return n.toLocaleString('uk-UA').replace(/ /g,' ')+' грн';}
-function groups(key){var off={manicure:[3,17,31],pedicure:[7,21,35],brows:[10,24,38]}[key];var mon=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];return off.map(function(o,i){var d=new Date();d.setHours(12);d.setDate(d.getDate()+o);while(d.getDay()!==1)d.setDate(d.getDate()+1);return {key:d.toISOString().slice(0,10),label:d.getDate()+' '+mon[d.getMonth()],left:[2,4,6][i]};});}
+function groups(key){var off={manicure:[3,17,31],pedicure:[7,21,35],brows:[10,24,38]}[key];var mon=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];return off.map(function(o,i){var d=new Date();d.setHours(12);d.setDate(d.getDate()+o);while(d.getDay()!==1)d.setDate(d.getDate()+1);return {key:d.toISOString().slice(0,10),label:d.getDate()+' '+mon[d.getMonth()],left:[2,3,4][i]};});}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 document.querySelectorAll('[data-next-group]').forEach(function(e){var g=groups('manicure')[0];e.textContent=g.label;});

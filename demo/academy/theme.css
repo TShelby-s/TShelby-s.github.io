@@ -9,10 +9,12 @@ h1 em,h2 em{font-style:italic;color:var(--acc)}
 @media (max-width:900px){.split{grid-template-columns:1fr}}
 .skills .card{padding:0;overflow:hidden;gap:0}
 .skills .card .ph{margin:0;border-radius:0;aspect-ratio:4/5}
-.skills .card div{padding:22px 24px 26px}
+.skills .card>div:last-child{padding:22px 24px 26px}
 .skills .card b{display:block;font:600 26px/1.1 var(--font-d);margin-bottom:6px}
-.place{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,5vw,72px);align-items:end}
-@media (max-width:900px){.place{grid-template-columns:1fr}}
+.place{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,48px)}
+.place>div{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent);padding-top:32px}
+.place .lead{margin:0!important}
+@media (max-width:900px){.place>div{grid-template-columns:1fr}}
 .inc{list-style:none;display:grid;gap:14px}
 .inc li{display:flex;gap:14px;align-items:flex-start}
 .inc li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}

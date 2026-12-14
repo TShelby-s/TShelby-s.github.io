@@ -43,7 +43,7 @@
 <fieldset class="field" data-req><legend>Група</legend><div class="chips" id="e-group"></div><p class="err">Оберіть дату старту</p></fieldset>
 <div class="field" data-req><label for="e-name">Ваше ім’я</label><input id="e-name" name="name" autocomplete="given-name" data-kind="name" placeholder="Як до вас звертатися"><p class="err">Напишіть ім’я, хоча б дві літери</p></div>
 <div class="field" data-req><label for="e-phone">Телефон</label><input id="e-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-kind="phone" placeholder="Номер для зв’язку"><p class="err">Перевірте номер: потрібно щонайменше 9 цифр</p></div>
-<fieldset class="field"><legend>Як вам зручніше відповісти</legend><div class="chips"><label><input type="radio" name="way" value="Telegram" checked><span>Telegram</span></label><label><input type="radio" name="way" value="Viber"><span>Viber</span></label><label><input type="radio" name="way" value="дзвінок"><span>Дзвінок</span></label></div></fieldset>
+<fieldset class="field"><legend>Як вам зручніше відповісти</legend><div class="chips"><label><input type="radio" name="way" value="у Telegram" checked><span>Telegram</span></label><label><input type="radio" name="way" value="у Viber"><span>Viber</span></label><label><input type="radio" name="way" value="дзвінком"><span>Дзвінок</span></label></div></fieldset>
 <div class="field"><label for="e-note">Коментар</label><textarea id="e-note" name="note" rows="3" placeholder="Наприклад: є досвід, хочу підтягнути покриття"></textarea></div>
 <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">Надіслати заявку <span class="arr" aria-hidden="true">→</span></button><span class="mut" id="e-sum" style="font-size:15px"></span></div>
 </form>
@@ -79,7 +79,7 @@
  cBox.addEventListener('change',function(){day=null;fill();});fill();Kit.live(form);
  form.addEventListener('submit',function(e){e.preventDefault();if(!Kit.validate(form))return;
   var c=COURSES[form.querySelector('[name=course]:checked').value],g=form.querySelector('[name=group]:checked'),n=form.elements['name'].value.trim(),w=form.querySelector('[name=way]:checked').value;
-  document.getElementById('e-oktext').textContent=n+', дякуємо! Ви обрали курс «'+c.title+'», група з '+g.dataset.label+'. Адміністратор напише вам ('+w+') протягом робочого дня і підтвердить місце. Це демо-сайт, тому заявка нікуди не надсилається.';
+  document.getElementById('e-oktext').textContent=n+', дякуємо! Ви обрали курс «'+c.title+'», група з '+g.dataset.label+'. Адміністратор зв’яжеться з вами '+w+' протягом робочого дня і підтвердить місце. Це демо-сайт, тому заявка нікуди не надсилається.';
   form.style.display='none';var ok=document.getElementById('e-ok');ok.classList.add('show');ok.focus();ok.scrollIntoView({behavior:'smooth',block:'start'});});
 })();
 </script>
