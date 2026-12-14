@@ -1,74 +1,25 @@
-<!DOCTYPE html>
-<html lang="uk" data-type="service">
+<!doctype html>
+<html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ціни і калькулятор візиту: клініка «Ліра», Київ</title>
-<meta name="description" content="Ціни на прийоми лікарів, УЗД і аналізи. Позначте послуги і побачите суму візиту до запису.">
-<meta name="page-type" content="service"><meta name="site-kind" content="other">
-<meta name="theme-color" content="#f3f6f5">
-<meta property="og:title" content="Ціни і калькулятор візиту: клініка «Ліра», Київ"><meta property="og:description" content="Ціни на прийоми лікарів, УЗД і аналізи. Позначте послуги і побачите суму візиту до запису."><meta property="og:image" content="https://images.pexels.com/photos/7108418/pexels-photo-7108418.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230e5a54%27/%3E%3Cpath d=%27M16 9v14M9 16h14%27 stroke=%27white%27 stroke-width=%273.5%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../kit/base.css">
-<link rel="stylesheet" href="theme.css">
+<title>Послуги і ціни - медичний центр «Ліра»</title>
+<meta name="description" content="Опис кожної послуги: що входить, тривалість, підготовка і вартість.">
+<meta property="og:title" content="Послуги і ціни - медичний центр «Ліра»">
+<meta property="og:description" content="Опис кожної послуги: що входить, тривалість, підготовка і вартість.">
+<meta property="og:image" content="https://images.pexels.com/photos/7108418/pexels-photo-7108418.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100">
+<meta name="theme-color" content="#1c4a6e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=PT+Serif:wght@700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Перейти до змісту</a>
-<header class="nav"><div class="wrap">
-<a class="logo" href="index.html" aria-label="Клініка Ліра, на головну"><i></i>Ліра</a>
-<ul class="nav-links">
-<li><a href="index.html#dirs">Напрями</a></li>
-<li><a href="services.html" aria-current="page">Ціни</a></li>
-<li><a href="doctors.html">Лікарі</a></li>
-<li><a href="index.html#visit">Контакти</a></li>
-<li class="m-only"><a class="btn" href="booking.html">Записатися на прийом</a></li>
-</ul>
-<a class="btn sm" href="booking.html">Записатися</a>
-<button class="burger" type="button" aria-expanded="false" aria-label="Відкрити меню"><span></span></button>
-</div></header>
+<div id="hd"></div>
 <main id="main">
-<section class="pagehead" data-enter><div class="wrap"><div>
-<h1>Ціни на прийоми, УЗД і аналізи</h1>
-<p class="lead">Позначте, що вам потрібно, і побачите суму до візиту. З цим списком можна одразу записатися.</p>
-</div></div></section>
-<section style="padding-top:0">
-<div class="wrap calc">
-<div id="groups"></div>
-<aside class="summary" aria-live="polite">
-<p class="mut">Ваш візит</p>
-<p class="total" id="total">0 грн</p>
-<ul id="picked"><li class="mut">Поки нічого не обрано</li></ul>
-<a class="btn" id="go" href="booking.html" aria-disabled="true">Записатися з цим списком <span class="arr" aria-hidden="true">→</span></a>
-<button class="btn ghost" id="clear" type="button" style="color:#f3f6f5;border-color:rgba(243,246,245,.35)">Очистити</button>
-</aside>
-</div>
-</section>
+<div class="phd"><div class="w"><div class="crumbs"><a href="./">Головна</a> / Послуги і ціни</div><h1>Послуги і ціни</h1><p class="note">Ціни вказано за один прийом або дослідження. Вартість комплексних програм залежить від обсягу обстежень, її називає лікар або адміністратор до початку. Оплата після прийому.</p></div></div><div class="w svw"><nav class="toc" id="toc" aria-label="Напрями"></nav><div id="svc"></div></div>
 </main>
-<footer class="foot"><div class="wrap">
-<div class="cols">
-<div><a class="logo" href="index.html"><i></i>Ліра</a><p class="mut" style="margin-top:14px;max-width:300px">Приватна клініка для дорослих і дітей: прийом лікаря, УЗД і аналізи в одному місці.</p></div>
-<div><h4>Пацієнтам</h4><ul><li><a href="services.html">Ціни і калькулятор</a></li><li><a href="doctors.html">Лікарі</a></li><li><a href="booking.html">Онлайн-запис</a></li></ul></div>
-<div><h4>Адреса</h4><ul><li>Київ, Печерськ</li><li>вул. Мечникова</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%20%D0%9C%D0%B5%D1%87%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%2C%20%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener">Відкрити на карті</a></li></ul></div>
-<div><h4>Графік</h4><ul><li data-assumed>Пн-Пт 8:00-21:00</li><li data-assumed>Сб-Нд 9:00-18:00</li><li>Аналізи з 8:00</li></ul></div>
-</div>
-<div class="bottom"><span>© <span data-year>2026</span> Клініка «Ліра». Концепт сайту, назва, лікарі і ціни - приклад. Фото: Pexels.</span><a class="demo-chip" href="https://tshelby-s.github.io/">Дизайн і розробка: <b>Andrii</b></a></div>
-</div></footer>
-<script src="../kit/kit.js"></script>
+<div id="ft"></div>
 <script src="app.js"></script>
-<script>
-(function(){
- var g=document.getElementById('groups');
- g.innerHTML=Object.keys(DIRS).map(function(k){var d=DIRS[k];return '<div class="group" id="'+k+'"><h3>'+d.name+'<a href="booking.html?dir='+k+'">Записатися</a></h3>'+d.svc.map(function(s){return '<label class="svc"><input type="checkbox" value="'+s[0]+'"><span>'+esc(s[1])+'<small>'+esc(s[3])+'</small></span><b>'+money(s[2])+'</b></label>';}).join('')+'</div>';}).join('');
- var tot=document.getElementById('total'),list=document.getElementById('picked'),go=document.getElementById('go');
- function upd(){var ids=[].map.call(g.querySelectorAll('input:checked'),function(i){return i.value;});var sum=0;
-  list.innerHTML=ids.length?ids.map(function(id){var s=findSvc(id);sum+=s.price;return '<li><span>'+esc(s.name)+'</span><span>'+money(s.price)+'</span></li>';}).join(''):'<li class="mut">Поки нічого не обрано</li>';
-  tot.textContent=money(sum);go.setAttribute('aria-disabled',ids.length?'false':'true');go.href='booking.html'+(ids.length?'?s='+ids.join(','):'');}
- g.addEventListener('change',upd);document.getElementById('clear').addEventListener('click',function(){g.querySelectorAll('input:checked').forEach(function(i){i.checked=false;});upd();});
- var pre=Kit.q('s');if(pre){pre.split(',').forEach(function(id){var i=g.querySelector('input[value="'+id+'"]');if(i)i.checked=true;});}upd();
- if(location.hash){var t=document.querySelector(location.hash);if(t)setTimeout(function(){t.scrollIntoView();},50);}
-})();
-</script>
 </body>
 </html>
