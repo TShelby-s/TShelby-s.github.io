@@ -55,6 +55,7 @@ el=$('#docs');if(el)el.innerHTML=DOCS.map(card).join('');
 el=$('#svc');if(el){
 $('#toc').innerHTML=D.map(function(d){return'<a href="#'+d.id+'">'+d.n+'</a>'}).join('');
 el.innerHTML=D.map(function(d){return'<section class="dir" id="'+d.id+'" style="padding:0"><h2>'+d.n+'</h2><p>'+d.x+'</p>'+d.v.map(function(s){return'<article class="svc" id="'+s[0]+'"><div class="svh"><h3>'+s[1]+'</h3><span class="price'+(s[2]?'':' q')+'">'+money(s[2])+'</span></div><div class="meta">Тривалість: '+s[3]+'</div><p>'+s[4]+'</p><h4>Що входить</h4><ul>'+s[5].map(function(i){return'<li>'+i+'</li>'}).join('')+'</ul>'+(s[6]?'<div class="prep"><b>Підготовка.</b> '+s[6]+'</div>':'')+'<a class="more" href="booking.html?d='+d.id+'&amp;s='+s[0]+'">Записатися на цю послугу</a></article>'}).join('')+'</section>'}).join('');
+if(location.hash){var hh=document.getElementById(location.hash.slice(1));if(hh)hh.scrollIntoView()}
 var links=document.querySelectorAll('.toc a');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)[].forEach.call(links,function(a){a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id)})})},{rootMargin:'-30% 0px -60% 0px'});D.forEach(function(d){io.observe(document.getElementById(d.id))})}}
 var f=$('#bf');if(f){
