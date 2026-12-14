@@ -83,7 +83,7 @@
  var docObj=DOCS.filter(function(d){return d.id===qDoc;})[0];if(docObj)qDir=docObj.dir;if(!qDir&&qS.length)qDir=findSvc(qS[0]).dir;
  $('b-dir').innerHTML=Object.keys(DIRS).map(function(k){return '<label><input type="radio" name="dir" value="'+k+'"'+(k===qDir?' checked':'')+'><span>'+DIRS[k].name+'</span></label>';}).join('');
  var days=Kit.days(7,false);
- $('b-day').innerHTML=days.map(function(d,i){return '<label><input type="radio" name="day" value="'+d.key+'" data-label="'+d.label+'"><span>'+['Нд','Пн','Вт','Ср','Чт','Пт','Сб'][d.dow]+'<small>'+d.day+' '+d.mon+'</small></span></label>';}).join('');
+ $('b-day').innerHTML=days.map(function(d,i){return '<label><input type="radio" name="day" value="'+d.key+'" data-label="'+d.label+'"'+(i===0?' checked':'')+'><span>'+['Нд','Пн','Вт','Ср','Чт','Пт','Сб'][d.dow]+'<small>'+d.day+' '+d.mon+'</small></span></label>';}).join('');
  function val(n){var e=form.querySelector('[name='+n+']:checked');return e?e.value:'';}
  function docs(){var dir=val('dir');if(!dir){return;}var list=dir==='lab'?[{id:'lab',name:'Процедурний кабінет',role:'Забір аналізів'}]:DOCS.filter(function(d){return d.dir===dir;});
   $('b-doc').innerHTML=list.map(function(d,i){return '<label><input type="radio" name="doc" value="'+d.id+'"'+(d.id===qDoc||list.length===1?' checked':'')+'><span>'+esc(d.name)+'</span></label>';}).join('');qDoc=null;}
